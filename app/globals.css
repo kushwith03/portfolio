@@ -89,3 +89,53 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   }
 }
+
+/* Circular View Transition for Theme Toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-to-dark::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-to-dark::view-transition-new(root) {
+  z-index: 9999;
+  animation: circle-expand 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+html.theme-to-light::view-transition-new(root) {
+  z-index: 1;
+}
+
+html.theme-to-light::view-transition-old(root) {
+  z-index: 9999;
+  animation: circle-contract 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes circle-expand {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(150% at 50% 50%);
+  }
+}
+
+@keyframes circle-contract {
+  from {
+    clip-path: circle(150% at 50% 50%);
+  }
+  to {
+    clip-path: circle(0% at 50% 50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-to-dark::view-transition-new(root),
+  html.theme-to-light::view-transition-old(root) {
+    animation: none;
+  }
+}

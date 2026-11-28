@@ -85,9 +85,34 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
   const toggleTheme = () => {
     const next = !isDark;
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("theme", next ? "dark" : "light");
-    setIsDark(next);
+    const applyTheme = () => {
+      document.documentElement.classList.toggle("dark", next);
+      localStorage.setItem("theme", next ? "dark" : "light");
+      setIsDark(next);
+    };
+
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (!doc.startViewTransition || prefersReducedMotion) {
+      applyTheme();
+      return;
+    }
+
+    const dirClass = next ? "theme-to-dark" : "theme-to-light";
+    document.documentElement.classList.add(dirClass);
+
+    const transition = doc.startViewTransition(() => {
+      applyTheme();
+    });
+
+    transition.finished.finally(() => {
+      document.documentElement.classList.remove("theme-to-dark", "theme-to-light");
+    });
   };
 
   return (
