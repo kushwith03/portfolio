@@ -169,7 +169,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
         },
       },
     ],
-    [isDark, onClose, onOpenResume, onToggleTheme]
+    [isDark, onClose, onOpenResume, onToggleTheme, showToast]
   );
 
   const filtered = useMemo(() => {
