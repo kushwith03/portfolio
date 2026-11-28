@@ -9,6 +9,7 @@ import {
   ArrowRight,
   FileDown,
   Code2,
+  Building2,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -65,11 +66,8 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           >
             {/* Status Line */}
             <motion.div variants={itemVariants} className="inline-block">
-              <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-md bg-[#FAF7F0] dark:bg-[#121417] border border-[#DED6C6] dark:border-white/[0.08] text-stone-700 dark:text-zinc-300 text-xs font-mono shadow-sm">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#FAF7F0] dark:bg-[#121417] border border-[#DED6C6] dark:border-white/[0.08] text-stone-700 dark:text-zinc-300 text-xs font-mono shadow-sm">
+                <Building2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>Standard Chartered • Digital Banking</span>
                 <span className="text-stone-300 dark:text-zinc-700">/</span>
                 <span className="text-emerald-700 dark:text-emerald-400 font-medium">Bengaluru, IN</span>
