@@ -13,6 +13,7 @@ import {
   MapPin,
   CheckCircle2,
   Cpu,
+  ArrowRight,
 } from "lucide-react";
 import skillsDataLocal from "../lib/data/skills.json";
 
@@ -79,47 +80,68 @@ const Skills: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Left Company Selector */}
-              <div className="lg:col-span-4 space-y-2.5">
+              {/* Left Company Selector with Career Flow Rail */}
+              <div className="lg:col-span-4 relative pl-6 space-y-4">
+                {/* Vertical Progression Rail */}
+                <div className="absolute left-[9px] top-6 bottom-6 w-[2px] bg-gradient-to-b from-emerald-500/70 via-[#D6CEBC] to-transparent dark:via-white/[0.12]" />
+
                 {experience.map((exp, idx) => {
                   const isActive = idx === selectedExp;
                   return (
-                    <button
-                      key={exp.company}
-                      type="button"
-                      onClick={() => setSelectedExp(idx)}
-                      className={`w-full text-left p-4 rounded-xl border transition-all relative overflow-hidden ${
-                        isActive
-                          ? "bg-[#FAF7F0] dark:bg-[#121417] border-emerald-600/50 dark:border-emerald-500/40 shadow-sm"
-                          : "bg-[#F5F1E8]/70 dark:bg-[#121417]/50 border-[#DED6C6] dark:border-white/[0.06] hover:bg-[#FAF7F0] dark:hover:bg-[#121417]"
-                      }`}
-                    >
-                      {isActive && (
-                        <span className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-600 dark:bg-emerald-400" />
-                      )}
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-mono text-stone-500 dark:text-zinc-400">
-                          0{idx + 1} • {exp.period}
-                        </span>
-                        {exp.badge && (
-                          <span
-                            className={`px-2 py-0.5 text-[10px] font-mono font-semibold rounded border ${
-                              idx === 0
-                                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
-                                : "bg-[#EFE9DC] dark:bg-[#181B20] text-stone-600 dark:text-zinc-400 border-[#DED6C6] dark:border-white/[0.08]"
-                            }`}
-                          >
-                            {exp.badge}
+                    <div key={exp.company} className="relative">
+                      {/* Timeline Node */}
+                      <span
+                        className={`absolute -left-[22px] top-6 w-3.5 h-3.5 rounded-full border-2 border-[#EDE7DA] dark:border-[#0E1013] transition-colors ${
+                          isActive
+                            ? "bg-emerald-500 ring-4 ring-emerald-500/20"
+                            : "bg-stone-400 dark:bg-zinc-600"
+                        }`}
+                      />
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedExp(idx)}
+                        className={`w-full text-left p-4 rounded-xl border transition-all relative overflow-hidden group ${
+                          isActive
+                            ? "bg-[#FAF7F0] dark:bg-[#121417] border-emerald-600/50 dark:border-emerald-500/40 shadow-sm"
+                            : "bg-[#F5F1E8]/70 dark:bg-[#121417]/50 border-[#DED6C6] dark:border-white/[0.06] hover:bg-[#FAF7F0] dark:hover:bg-[#121417]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-mono text-stone-500 dark:text-zinc-400">
+                            0{idx + 1} • {exp.period}
                           </span>
-                        )}
-                      </div>
-                      <p className="font-bold text-base text-stone-900 dark:text-zinc-100 mt-1.5">
-                        {exp.company}
-                      </p>
-                      <p className="text-xs text-stone-600 dark:text-zinc-400 mt-0.5 line-clamp-1">
-                        {exp.role}
-                      </p>
-                    </button>
+                          {exp.badge && (
+                            <span
+                              className={`px-2 py-0.5 text-[10px] font-mono font-semibold rounded border ${
+                                idx === 0
+                                  ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
+                                  : "bg-[#EFE9DC] dark:bg-[#181B20] text-stone-600 dark:text-zinc-400 border-[#DED6C6] dark:border-white/[0.08]"
+                              }`}
+                            >
+                              {exp.badge}
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center justify-between gap-2 mt-1.5">
+                          <p className="font-bold text-base text-stone-900 dark:text-zinc-100">
+                            {exp.company}
+                          </p>
+                          <ArrowRight
+                            className={`h-4 w-4 flex-shrink-0 transition-transform ${
+                              isActive
+                                ? "text-emerald-600 dark:text-emerald-400 translate-x-0.5"
+                                : "text-stone-400 dark:text-zinc-600 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5"
+                            }`}
+                          />
+                        </div>
+
+                        <p className="text-xs text-stone-600 dark:text-zinc-400 mt-0.5 line-clamp-1">
+                          {exp.role}
+                        </p>
+                      </button>
+                    </div>
                   );
                 })}
               </div>
