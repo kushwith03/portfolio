@@ -8,6 +8,7 @@ import {
   Mail,
   ArrowRight,
   FileDown,
+  Code2,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -42,7 +43,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   return (
     <section
       id="hero"
-      className="relative min-h-[90vh] flex items-center bg-[#FAFAF8] dark:bg-[#0B0C0E] overflow-hidden bg-grid-subtle transition-colors duration-300 pt-24 pb-16 border-b border-zinc-200/80 dark:border-white/[0.06]"
+      className="relative min-h-[90vh] flex items-center bg-[#F5F1E8] dark:bg-[#0B0C0E] overflow-hidden bg-grid-subtle transition-colors duration-300 pt-24 pb-16 border-b border-[#DED6C6] dark:border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16 items-center">
@@ -55,26 +56,26 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           >
             {/* Status Line */}
             <motion.div variants={itemVariants} className="inline-block">
-              <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-md bg-white dark:bg-[#121417] border border-zinc-200 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 text-xs font-mono">
+              <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-md bg-[#FAF7F0] dark:bg-[#121417] border border-[#DED6C6] dark:border-white/[0.08] text-stone-700 dark:text-zinc-300 text-xs font-mono shadow-sm">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
                 <span>Standard Chartered • Digital Banking</span>
-                <span className="text-zinc-300 dark:text-zinc-700">/</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-medium">Bengaluru, IN</span>
+                <span className="text-stone-300 dark:text-zinc-700">/</span>
+                <span className="text-emerald-700 dark:text-emerald-400 font-medium">Bengaluru, IN</span>
               </div>
             </motion.div>
 
             {/* Main Headline */}
             <motion.h1
               variants={itemVariants}
-              className="mt-6 text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-extrabold tracking-[-0.03em] text-zinc-900 dark:text-zinc-50 leading-[1.06]"
+              className="mt-6 text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-extrabold tracking-[-0.03em] text-stone-900 dark:text-zinc-50 leading-[1.06]"
             >
               <span>R Khushwith </span>
-              <span className="relative inline-block">
+              <span className="relative inline-block font-serif italic font-normal text-[1.08em] text-stone-900 dark:text-zinc-50">
                 Kumar
-                <span className="absolute -bottom-1 left-0 right-0 h-[3px] bg-emerald-500/80 rounded-full" />
+                <span className="absolute -bottom-0.5 left-0 right-0 h-[3px] bg-emerald-600/80 dark:bg-emerald-500/80 rounded-full" />
               </span>
               <div className="mt-3 text-xl sm:text-2xl md:text-3xl xl:text-4xl font-semibold font-mono min-h-[1.3em] flex items-center tracking-tight">
                 <span className="text-emerald-600 dark:text-emerald-400 inline-block">
@@ -136,15 +137,15 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             {/* Social Links */}
             <motion.div
               variants={itemVariants}
-              className="mt-10 flex flex-wrap items-center justify-start gap-2.5 pt-6 border-t border-zinc-200 dark:border-white/[0.08]"
+              className="mt-10 flex flex-wrap items-center justify-start gap-2.5 pt-6 border-t border-[#DED6C6] dark:border-white/[0.08]"
             >
               <a
                 href="https://github.com/kushwith03"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#121417] hover:border-zinc-400 dark:hover:border-white/[0.2] text-zinc-700 dark:text-zinc-300 transition-colors border border-zinc-200 dark:border-white/[0.08] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#DED6C6] dark:border-white/[0.08] text-xs font-mono"
               >
-                <Github className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Github className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>github/kushwith03</span>
               </a>
 
@@ -152,17 +153,27 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 href="https://www.linkedin.com/in/kushwith03/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#121417] hover:border-zinc-400 dark:hover:border-white/[0.2] text-zinc-700 dark:text-zinc-300 transition-colors border border-zinc-200 dark:border-white/[0.08] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#DED6C6] dark:border-white/[0.08] text-xs font-mono"
               >
-                <Linkedin className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Linkedin className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>linkedin/kushwith03</span>
               </a>
 
               <a
-                href="mailto:kushwith03@gmail.com"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#121417] hover:border-zinc-400 dark:hover:border-white/[0.2] text-zinc-700 dark:text-zinc-300 transition-colors border border-zinc-200 dark:border-white/[0.08] text-xs font-mono"
+                href="https://leetcode.com/u/kushwith_03/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#121417] hover:border-amber-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#DED6C6] dark:border-white/[0.08] text-xs font-mono"
               >
-                <Mail className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Code2 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+                <span>leetcode/kushwith_03</span>
+              </a>
+
+              <a
+                href="mailto:kushwith03@gmail.com"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#DED6C6] dark:border-white/[0.08] text-xs font-mono"
+              >
+                <Mail className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>kushwith03@gmail.com</span>
               </a>
             </motion.div>
@@ -175,9 +186,9 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
           >
-            <div className="relative w-full max-w-md bg-white dark:bg-[#121417] rounded-2xl border border-zinc-200 dark:border-white/[0.08] shadow-sm overflow-hidden">
+            <div className="relative w-full max-w-md bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] shadow-md shadow-stone-900/5 overflow-hidden">
               {/* Terminal Window Header */}
-              <div className="flex items-center justify-between px-4 py-3 bg-zinc-50 dark:bg-[#181B20] border-b border-zinc-200 dark:border-white/[0.06]">
+              <div className="flex items-center justify-between px-4 py-3 bg-[#EFE9DC] dark:bg-[#181B20] border-b border-[#DED6C6] dark:border-white/[0.06]">
                 <div className="flex items-center gap-1.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
                   <div className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />

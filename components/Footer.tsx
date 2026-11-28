@@ -28,11 +28,16 @@ const Footer: React.FC = () => {
       icon: Linkedin,
       label: "LinkedIn",
     },
+    {
+      href: "https://leetcode.com/u/kushwith_03/",
+      icon: Code2,
+      label: "LeetCode",
+    },
     { href: "mailto:kushwith03@gmail.com", icon: Mail, label: "Email" },
   ];
 
   return (
-    <footer className="bg-white dark:bg-[#0E1013] border-t border-zinc-200 dark:border-white/[0.08] transition-colors duration-300">
+    <footer className="bg-[#EDE7DA] dark:bg-[#0E1013] border-t border-[#DED6C6] dark:border-white/[0.08] transition-colors duration-300">
       <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           {/* Brand / Bio */}

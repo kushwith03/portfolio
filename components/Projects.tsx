@@ -12,7 +12,7 @@ const Projects: React.FC = () => {
   return (
     <section
       id="projects"
-      className="py-24 bg-[#FAFAF8] dark:bg-[#0B0C0E] transition-colors duration-300 border-b border-zinc-200/80 dark:border-white/[0.06]"
+      className="py-24 bg-[#F5F1E8] dark:bg-[#0B0C0E] transition-colors duration-300 border-b border-[#DED6C6] dark:border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Section Header */}
@@ -41,7 +41,7 @@ const Projects: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className="group flex flex-col bg-white dark:bg-[#121417] rounded-2xl border border-zinc-200 dark:border-white/[0.08] hover:border-emerald-500/40 transition-colors overflow-hidden"
+              className="group flex flex-col bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] hover:border-emerald-600/50 dark:hover:border-emerald-500/40 transition-all hover:-translate-y-0.5 hover:shadow-md overflow-hidden"
             >
               {/* Crisp Header Bar */}
               <div className="px-6 pt-6 pb-4 border-b border-zinc-100 dark:border-white/[0.06] flex items-start justify-between gap-3">

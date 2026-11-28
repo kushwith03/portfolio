@@ -11,11 +11,12 @@ const config: Config = {
     extend: {
       colors: {
         canvas: {
-          light: "#FAFAF8",
+          light: "#F5F1E8",
+          alt: "#EDE7DA",
           dark: "#0B0C0E",
         },
         surface: {
-          light: "#FFFFFF",
+          light: "#FAF7F0",
           dark: "#121417",
           elevated: "#181B20",
         },
@@ -25,13 +26,14 @@ const config: Config = {
           light: "#34D399",
         },
         copper: {
-          DEFAULT: "#D97706",
+          DEFAULT: "#B45309",
           light: "#F59E0B",
         },
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "-apple-system", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
       },
     },
   },

@@ -49,7 +49,7 @@ const Skills: React.FC = () => {
   return (
     <section
       id="skills"
-      className="py-24 bg-white dark:bg-[#0E1013] transition-colors duration-300 border-b border-zinc-200/80 dark:border-white/[0.06]"
+      className="py-24 bg-[#EDE7DA] dark:bg-[#0E1013] transition-colors duration-300 border-b border-[#DED6C6] dark:border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Experience Section */}
@@ -74,7 +74,7 @@ const Skills: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45 }}
-                  className="relative bg-[#FAFAF8] dark:bg-[#121417] rounded-2xl border border-zinc-200 dark:border-white/[0.08] p-6 sm:p-8"
+                  className="relative bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] p-6 sm:p-8"
                 >
                   {/* Timeline Node */}
                   <span
@@ -158,7 +158,7 @@ const Skills: React.FC = () => {
             return (
               <div
                 key={category}
-                className="bg-[#FAFAF8] dark:bg-[#121417] p-6 rounded-2xl border border-zinc-200 dark:border-white/[0.08] hover:border-emerald-500/40 transition-colors"
+                className="bg-[#FAF7F0] dark:bg-[#121417] p-6 rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] hover:border-emerald-600/40 dark:hover:border-emerald-500/40 transition-colors"
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-2 rounded-lg bg-white dark:bg-[#181B20] text-emerald-600 dark:text-emerald-400 border border-zinc-200 dark:border-white/[0.06]">
@@ -197,7 +197,7 @@ const Skills: React.FC = () => {
             {achievements.map((item, idx) => (
               <div
                 key={idx}
-                className="p-6 bg-[#FAFAF8] dark:bg-[#121417] rounded-2xl border border-zinc-200 dark:border-white/[0.08] relative overflow-hidden"
+                className="p-6 bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] relative overflow-hidden"
               >
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-500 to-amber-500" />
                 <p className="font-bold text-base text-zinc-900 dark:text-zinc-100 mt-1">

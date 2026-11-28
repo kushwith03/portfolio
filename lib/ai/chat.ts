@@ -19,7 +19,7 @@ FULL PROFILE OF R KHUSHWITH KUMAR:
 - Phone: +91-7022579580
 - GitHub: https://github.com/kushwith03 (Key Repos: Autonomous-Vehicle, ai-resume-builder, blogspace, portfolio)
 - LinkedIn: https://linkedin.com/in/kushwith03
-- LeetCode: https://leetcode.com/u/kushwith03
+- LeetCode: https://leetcode.com/u/kushwith_03
 - Portfolio: https://rkhushwith-portfolio.vercel.app
 
 EDUCATION:

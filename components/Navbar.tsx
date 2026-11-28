@@ -91,7 +91,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           initial={{ y: -24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-3.5 sm:px-5 py-2 rounded-full bg-white/90 dark:bg-[#121417]/90 backdrop-blur-xl border border-zinc-200 dark:border-white/[0.08] shadow-sm"
+          className="pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-3.5 sm:px-5 py-2 rounded-full bg-[#FAF7F0]/90 dark:bg-[#121417]/90 backdrop-blur-xl border border-[#DED6C6] dark:border-white/[0.08] shadow-sm"
         >
           {/* Brand Monogram */}
           <button
