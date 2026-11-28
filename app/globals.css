@@ -137,10 +137,3 @@ html.theme-to-light::view-transition-old(root) {
     clip-path: circle(0px at 50% 50%);
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html.theme-to-dark::view-transition-new(root),
-  html.theme-to-light::view-transition-old(root) {
-    animation: none;
-  }
-}

@@ -95,11 +95,8 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     const doc = document as Document & {
       startViewTransition?: (cb: () => void) => { finished: Promise<void> };
     };
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
 
-    if (!doc.startViewTransition || prefersReducedMotion) {
+    if (!doc.startViewTransition) {
       applyTheme();
       return;
     }
