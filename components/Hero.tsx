@@ -196,12 +196,11 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             transition={{ duration: 0.55, delay: 0.1 }}
           >
             <div className="relative w-full max-w-md bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] shadow-md shadow-stone-900/5 overflow-hidden">
-              {/* Terminal Window Header */}
+              {/* Console Header */}
               <div className="flex items-center justify-between px-4 py-3 bg-[#EFE9DC] dark:bg-[#181B20] border-b border-[#DED6C6] dark:border-white/[0.06]">
-                <div className="flex items-center gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-zinc-700" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-zinc-700" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                <div className="flex items-center gap-2 text-[11px] font-mono text-stone-600 dark:text-zinc-400">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="tracking-wider uppercase font-semibold">SPEC // BLR</span>
                 </div>
 
                 <div className="flex items-center gap-1 bg-[#E5DEC9]/80 dark:bg-[#0B0C0E] p-0.5 rounded-lg border border-[#DED6C6] dark:border-white/[0.06] text-[11px] font-mono">
