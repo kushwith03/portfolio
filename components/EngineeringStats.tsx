@@ -75,12 +75,12 @@ const defaultStats: StatsData = {
     ],
   },
   leetcode: {
-    total_solved: 252,
+    total_solved: 277,
     target: 300,
     breakdown: {
-      easy: { count: 112, total: 850, label: "Easy", color: "text-emerald-400", bg: "bg-emerald-500" },
-      medium: { count: 126, total: 1750, label: "Medium", color: "text-amber-400", bg: "bg-amber-500" },
-      hard: { count: 14, total: 750, label: "Hard", color: "text-rose-400", bg: "bg-rose-500" },
+      easy: { count: 143, total: 978, label: "Easy", color: "text-emerald-400", bg: "bg-emerald-500" },
+      medium: { count: 118, total: 2152, label: "Medium", color: "text-amber-400", bg: "bg-amber-500" },
+      hard: { count: 16, total: 994, label: "Hard", color: "text-rose-400", bg: "bg-rose-500" },
     },
     categories: [
       { name: "Arrays & Hashing (Java)", solved: 64, progress: 92 },
@@ -89,8 +89,8 @@ const defaultStats: StatsData = {
       { name: "Dynamic Programming", solved: 42, progress: 78 },
       { name: "Stacks, Queues & Heaps", solved: 46, progress: 85 },
     ],
-    primary_lang: "Java (JDK 17/21)",
-    ranking_percentile: "Top 18%",
+    primary_lang: "Java (JDK 17)",
+    ranking_percentile: "Rank #586,607",
   },
   timestamp: new Date().toISOString(),
 };
@@ -147,6 +147,7 @@ const EngineeringStats: React.FC = () => {
             <button
               onClick={fetchStats}
               title="Refresh Live Metrics"
+              aria-label="Refresh Live Metrics"
               className="ml-1 p-0.5 hover:text-sky-400 transition-colors"
             >
               <RefreshCw className={`h-3 w-3 ${isLoading ? "animate-spin text-sky-400" : ""}`} />
