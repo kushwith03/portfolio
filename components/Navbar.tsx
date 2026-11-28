@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { Menu, X, Code2, Sun, Moon, Github, Command } from "lucide-react";
 import { motion, AnimatePresence, useScroll } from "framer-motion";
 import { twMerge } from "tailwind-merge";
@@ -107,7 +108,9 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
     document.documentElement.classList.add(dirClass);
 
     const transition = doc.startViewTransition(() => {
-      applyTheme();
+      flushSync(() => {
+        applyTheme();
+      });
     });
 
     transition.finished.finally(() => {
