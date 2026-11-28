@@ -7,7 +7,6 @@ import {
   ExternalLink,
   Copy,
   Check,
-  Printer,
   FileText,
   Briefcase,
   GraduationCap,
@@ -83,7 +82,7 @@ export const openResumeModal = () => {
 };
 
 const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
-  const [activeTab, setActiveTab] = useState<"ats" | "pdf">("ats");
+  const [activeTab, setActiveTab] = useState<"pdf" | "ats">("pdf");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -162,16 +161,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
               <div className="flex items-center gap-2">
                 <div className="flex bg-black/30 p-1 rounded-xl border border-white/10 text-xs font-mono">
                   <button
-                    onClick={() => setActiveTab("ats")}
-                    className={`px-3 py-1.5 rounded-lg transition-all ${
-                      activeTab === "ats"
-                        ? "bg-sky-500 text-white font-semibold shadow-sm"
-                        : "text-slate-300 hover:text-white"
-                    }`}
-                  >
-                    ATS Breakdown
-                  </button>
-                  <button
+                    type="button"
                     onClick={() => setActiveTab("pdf")}
                     className={`px-3 py-1.5 rounded-lg transition-all ${
                       activeTab === "pdf"
@@ -181,9 +171,21 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
                   >
                     PDF Preview
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("ats")}
+                    className={`px-3 py-1.5 rounded-lg transition-all ${
+                      activeTab === "ats"
+                        ? "bg-sky-500 text-white font-semibold shadow-sm"
+                        : "text-slate-300 hover:text-white"
+                    }`}
+                  >
+                    ATS Breakdown
+                  </button>
                 </div>
 
                 <button
+                  type="button"
                   onClick={onClose}
                   className="p-2 rounded-xl hover:bg-white/10 text-slate-300 hover:text-white transition-all ml-1"
                   aria-label="Close modal"
@@ -202,10 +204,11 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-xs font-semibold shadow-sm shadow-sky-500/20 transition-all font-mono"
                 >
                   <FileDown className="h-3.5 w-3.5" />
-                  <span>Download / Open PDF</span>
+                  <span>Download PDF</span>
                 </a>
 
                 <button
+                  type="button"
                   onClick={handleCopyText}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08] text-xs font-mono transition-all"
                 >
@@ -226,12 +229,12 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
               </div>
 
               <button
+                type="button"
                 onClick={handlePrint}
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-slate-400 hover:text-sky-500 dark:hover:text-sky-400 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono text-slate-600 dark:text-slate-300 hover:text-sky-500 dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors"
               >
-                <Printer className="h-3.5 w-3.5" />
-                <span>Google Drive Link</span>
-                <ExternalLink className="h-3 w-3 ml-0.5" />
+                <span>Open in New Tab</span>
+                <ExternalLink className="h-3.5 w-3.5" />
               </button>
             </div>
 
