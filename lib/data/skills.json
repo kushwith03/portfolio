@@ -3,11 +3,11 @@
     "languages": ["Java", "SQL (PostgreSQL, MySQL)", "JavaScript (ES6+)", "Python", "C++"],
     "backend": ["Spring Boot", "Spring Data JPA", "Microservices", "RESTful APIs", "Redis", "Node.js", "Express.js", "JDBC", "JUnit"],
     "db_cloud": ["PostgreSQL", "MongoDB", "Azure DevOps", "AWS (S3, CloudFront)", "Cloudflare", "GitHub Actions CI/CD", "Docker", "Linux"],
-    "problem_solving": ["250+ LeetCode Solved", "Data Structures", "Algorithms", "Dynamic Programming", "Graphs & Trees"],
+    "problem_solving": ["277+ LeetCode Solved", "Data Structures", "Algorithms", "Dynamic Programming", "Graphs & Trees"],
     "frontend_tools": ["React.js", "Next.js", "Tailwind CSS", "HTML5 / CSS3", "Maven", "Postman", "Git", "IntelliJ IDEA"]
   },
   "achievements": [
-    { "title": "250+ LeetCode DSA Problems", "desc": "Strong algorithmic logic in Java across Graph Algorithms, Dynamic Programming, and Trees." },
+    { "title": "277+ LeetCode DSA Problems", "desc": "Strong algorithmic logic in Java across Graph Algorithms, Dynamic Programming, and Trees." },
     { "title": "Microsoft Certified", "desc": "Azure AI Fundamentals (AI-900) & Azure Data Fundamentals (DP-900)." },
     { "title": "State-Level Athlete", "desc": "Represented collegiate athletic division at State-Level Powerlifting and Kabaddi championships." }
   ],

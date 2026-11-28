@@ -28,27 +28,75 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "R Khushwith Kumar | Software Engineer (Java, Spring Boot & Full Stack)",
   description:
-    "Portfolio of R Khushwith Kumar, Software Engineer at Standard Chartered (Digital Banking) and CSE (Data Science) graduate from RNSIT, building enterprise Java/Spring Boot microservices and full-stack systems.",
+    "Portfolio of R Khushwith Kumar – Software Engineer at Standard Chartered (Digital Banking & WRB), building enterprise Java/Spring Boot microservices, PostgreSQL/Redis backends, CI/CD pipelines on Azure DevOps, and full-stack React/Next.js systems. 277+ LeetCode DSA problems solved in Java.",
+  keywords: [
+    "R Khushwith Kumar",
+    "Software Engineer",
+    "Java",
+    "Spring Boot",
+    "Microservices",
+    "Full Stack Developer",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+    "PostgreSQL",
+    "Redis",
+    "Azure DevOps",
+    "AWS",
+    "GitHub Actions",
+    "CI/CD",
+    "DSA",
+    "LeetCode",
+    "Digital Banking",
+    "Standard Chartered",
+    "RNSIT",
+    "Bengaluru",
+    "Backend Engineer",
+    "API Development",
+    "Computer Vision",
+    "PyTorch",
+  ],
+  authors: [{ name: "R Khushwith Kumar", url: siteUrl }],
+  creator: "R Khushwith Kumar",
   icons: {
     icon: "/favicon.svg",
   },
+  alternates: {
+    canonical: siteUrl,
+  },
   openGraph: {
-    title: "R Khushwith Kumar | Software Engineer",
+    title: "R Khushwith Kumar | Software Engineer (Java, Spring Boot & Full Stack)",
     description:
-      "Software Engineer at Standard Chartered building Java / Spring Boot microservices, PostgreSQL systems, and full-stack web apps.",
+      "Software Engineer at Standard Chartered building Java/Spring Boot microservices, PostgreSQL systems, and full-stack web apps. 277+ LeetCode DSA in Java.",
     url: siteUrl,
-    siteName: "Khushwith.dev",
+    siteName: "R Khushwith Kumar – Portfolio",
     type: "website",
+    images: [
+      {
+        url: `${siteUrl}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "R Khushwith Kumar – Software Engineer Portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "R Khushwith Kumar | Software Engineer",
     description:
-      "Software Engineer at Standard Chartered building Java / Spring Boot microservices, PostgreSQL systems, and full-stack web apps.",
+      "Software Engineer at Standard Chartered – Java, Spring Boot, PostgreSQL, React, Next.js. 277+ LeetCode DSA.",
+    images: [`${siteUrl}/og-image.png`],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
@@ -64,6 +112,46 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`}
     >
       <head>
+        {/* JSON-LD Person Schema – helps search engines extract structured profile data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "R Khushwith Kumar",
+              alternateName: "Khushwith Kumar",
+              jobTitle: "Software Engineer",
+              worksFor: {
+                "@type": "Organization",
+                name: "Standard Chartered",
+                url: "https://www.sc.com",
+              },
+              alumniOf: {
+                "@type": "CollegeOrUniversity",
+                name: "RNS Institute of Technology (RNSIT)",
+                address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+              },
+              url: "https://rkhushwith-portfolio.vercel.app",
+              email: "kushwith03@gmail.com",
+              sameAs: [
+                "https://github.com/kushwith03",
+                "https://www.linkedin.com/in/kushwith03/",
+                "https://leetcode.com/u/kushwith_03/",
+              ],
+              knowsAbout: [
+                "Java", "Spring Boot", "Microservices", "RESTful APIs",
+                "Node.js", "PostgreSQL", "Redis", "React", "Next.js",
+                "TypeScript", "Azure DevOps", "AWS", "GitHub Actions",
+                "Data Structures and Algorithms", "LeetCode", "Computer Vision",
+                "PyTorch", "CI/CD", "Docker", "SQL",
+              ],
+              description:
+                "Software Engineer at Standard Chartered (Digital Banking & WRB) building enterprise Java/Spring Boot microservices, PostgreSQL/Redis backends, and CI/CD pipelines. 277+ LeetCode DSA problems solved in Java.",
+            }),
+          }}
+        />
+        {/* Dark-mode initialisation – runs before first paint to avoid flash */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
