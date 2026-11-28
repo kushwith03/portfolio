@@ -1,28 +1,40 @@
 {
   "technical": {
-    "languages": ["Java (Core & OOP)", "Node.js", "JavaScript (ES6+)", "Python", "SQL", "C++"],
-    "backend": ["Express.js", "RESTful APIs", "PostgreSQL", "JWT Authentication", "MVC Architecture", "Microservices"],
-    "db_cloud": ["PostgreSQL", "MongoDB", "MySQL", "AWS S3", "CloudFront", "Cloudflare CDN", "GitHub Actions CI/CD", "Docker"],
+    "languages": ["Java 17", "SQL (PostgreSQL, MySQL)", "JavaScript (ES6+)", "Python", "C++"],
+    "backend": ["Spring Boot", "Spring Data JPA", "Microservices", "RESTful APIs", "Redis", "Node.js", "Express.js", "JDBC", "JUnit"],
+    "db_cloud": ["PostgreSQL", "MongoDB", "Azure DevOps", "AWS (S3, CloudFront)", "Cloudflare", "GitHub Actions CI/CD", "Docker", "Linux"],
     "problem_solving": ["250+ LeetCode Solved", "Data Structures", "Algorithms", "Dynamic Programming", "Graphs & Trees"],
-    "frontend_tools": ["HTML5", "CSS3", "Tailwind CSS", "React.js", "Git", "Postman", "Linux CLI"]
+    "frontend_tools": ["React.js", "Next.js", "Tailwind CSS", "HTML5 / CSS3", "Maven", "Postman", "Git", "IntelliJ IDEA"]
   },
   "achievements": [
-    { "title": "250+ LeetCode DSA Problems", "desc": "Strong algorithmic logic in Java across Arrays, Trees, Graphs, and DP." },
+    { "title": "250+ LeetCode DSA Problems", "desc": "Strong algorithmic logic in Java across Graph Algorithms, Dynamic Programming, and Trees." },
     { "title": "Microsoft Certified", "desc": "Azure AI Fundamentals (AI-900) & Azure Data Fundamentals (DP-900)." },
-    { "title": "State-Level Athlete", "desc": "Powerlifting and Kabaddi competitor representing RNSIT." }
+    { "title": "State-Level Athlete", "desc": "Represented collegiate athletic division at State-Level Powerlifting and Kabaddi championships." }
   ],
   "experience": [
     {
-      "role": "Software Engineering Intern — Backend & Full-Stack",
-      "company": "ATSPL (Angadi Technological Solution Private Limited)",
-      "period": "Jan 2026 -- May 2026",
-      "location": "Bengaluru, India (Hybrid)",
+      "badge": "Current Role",
+      "role": "Software Engineer (Analyst, Development) — Digital Banking (iBank) & WRB",
+      "company": "Standard Chartered",
+      "period": "Sep 2026 – Present",
+      "location": "Bengaluru, India",
       "details": [
-        "Engineered robust RESTful APIs and designed relational database schemas in PostgreSQL.",
-        "Automated deployment and testing pipelines with GitHub Actions CI/CD workflows.",
-        "Managed asset delivery and frontend caching with AWS S3, CloudFront, and Cloudflare CDN.",
-        "Implemented reliable transactional email delivery systems via Zoho ZeptoMail.",
-        "Ported core web workflows into cross-platform desktop applications using Electron.js."
+        "Engineer backend microservices for the flagship iBanking (Digital Retail Banking) platform, building 8+ RESTful APIs using Java 17, Spring Boot, JDBC, and Spring Data JPA.",
+        "Modernize core iBank India repositories, resolving 20+ critical security vulnerabilities (CVEs) and architectural blockers across dependency trees for 100% enterprise compliance.",
+        "Automate and standardize CI/CD deployment pipelines in Azure DevOps with automated Maven builds and dependency scans, cutting release failure rates by ~30%."
+      ]
+    },
+    {
+      "badge": "Production Internship",
+      "role": "Software Engineering Intern — Full Stack",
+      "company": "Angadi Technological Solution Private Limited (ATSPL)",
+      "period": "Jan 2026 – May 2026",
+      "location": "Remote",
+      "details": [
+        "Built and shipped 5+ full-stack production features using React.js, Node.js/Express, and PostgreSQL, designing normalized schemas and REST APIs ensuring transactional integrity.",
+        "Automated CI/CD deployment workflows using GitHub Actions, reducing manual release deployment turnaround time by 40%.",
+        "Optimized web asset delivery and caching using AWS S3, CloudFront edge caching, and Cloudflare CDN, slashing static asset load latency by 35%.",
+        "Built transactional email workflows via Zoho ZeptoMail handling 1,000+ notifications/month and packaged desktop apps using Electron.js with secure IPC."
       ]
     }
   ],
@@ -31,6 +43,6 @@
     "location": "Bengaluru, India",
     "degree": "B.E. — Computer Science & Engineering (Data Science)",
     "timeline": "Graduated May 2026",
-    "cgpa": "8.6 / 10.0"
+    "cgpa": "8.57 / 10.0"
   }
 }

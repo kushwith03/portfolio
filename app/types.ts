@@ -11,10 +11,10 @@ export interface Project {
 
 export interface SkillCategory {
   languages: string[];
-  frontend: string[];
   backend: string[];
   db_cloud: string[];
-  tools: string[];
+  problem_solving: string[];
+  frontend_tools: string[];
 }
 
 export interface Achievement {
@@ -23,6 +23,7 @@ export interface Achievement {
 }
 
 export interface Experience {
+  badge?: string;
   role: string;
   company: string;
   period: string;
@@ -41,6 +42,6 @@ export interface Education {
 export interface SkillsData {
   technical: SkillCategory;
   achievements: Achievement[];
-  experience?: Experience[];
-  education?: Education;
+  experience: Experience[];
+  education: Education;
 }

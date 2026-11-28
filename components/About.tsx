@@ -60,10 +60,10 @@ const About: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-slate-900 dark:text-white text-base">
-                    Java &amp; Backend Engineering
+                    Java 17 &amp; Spring Boot Microservices
                   </h4>
                   <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                    Strong object-oriented fundamentals in Java, solving 250+ algorithmic DSA problems and building robust server-side logic.
+                    Engineering digital banking REST APIs with Spring Boot, Spring Data JPA, and JDBC, backed by 250+ LeetCode DSA problems solved.
                   </p>
                 </div>
               </motion.div>
@@ -78,10 +78,10 @@ const About: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-slate-900 dark:text-white text-base">
-                    Node.js &amp; PostgreSQL Systems
+                    Node.js, PostgreSQL &amp; Redis
                   </h4>
                   <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                    Designing high-throughput REST APIs, relational database schemas with indexing, JWT authentication, and cloud CDN caching.
+                    Designing normalized relational schemas, B-tree indexing, JWT authentication, and low-latency caching layers.
                   </p>
                 </div>
               </motion.div>
@@ -96,10 +96,10 @@ const About: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-slate-900 dark:text-white text-base">
-                    Applied AI &amp; Cloud Infrastructure
+                    Cloud, CI/CD &amp; Applied AI
                   </h4>
                   <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                    Built PyTorch computer vision pipelines and managed automated CI/CD releases on AWS S3 and GitHub Actions.
+                    Standardizing Azure DevOps &amp; GitHub Actions pipelines, AWS S3/CloudFront edge caching, and PyTorch computer vision systems.
                   </p>
                 </div>
               </motion.div>
@@ -121,10 +121,10 @@ const About: React.FC = () => {
 
               <div className="space-y-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
                 <p>
-                  I am a Software Engineer with a B.E. in Computer Science &amp; Engineering (Data Science) from <strong>RNSIT, Bengaluru (8.6 CGPA)</strong>. My core strengths center around <strong>Java</strong>, <strong>Node.js / Express</strong>, <strong>PostgreSQL</strong>, and solving algorithmic problems (250+ LeetCode DSA).
+                  I am a Software Engineer at <strong>Standard Chartered</strong> (Digital Banking &amp; WRB) with a B.E. in Computer Science &amp; Engineering (Data Science) from <strong>RNSIT, Bengaluru (8.57 CGPA)</strong>. My core strengths center around <strong>Java 17</strong>, <strong>Spring Boot</strong>, <strong>PostgreSQL</strong>, and solving algorithmic problems (250+ LeetCode DSA).
                 </p>
                 <p>
-                  During my internship at <strong>ATSPL (Angadi Technological Solution)</strong>, I engineered production RESTful APIs, optimized database queries, automated CI/CD workflows with GitHub Actions, and managed asset delivery with AWS S3 and Cloudflare.
+                  At Standard Chartered, I build microservices for the flagship iBanking platform, remediate critical CVEs across core repositories, and automate CI/CD pipelines in Azure DevOps. Previously, during my full-stack internship at <strong>ATSPL</strong>, I shipped 5+ production features with React.js, Node.js, and PostgreSQL, and cut asset latency by 35% via AWS S3, CloudFront, and Cloudflare.
                 </p>
                 <p>
                   I enjoy architecting clean backend systems, writing maintainable code, and turning complex real-world requirements into resilient software solutions.

@@ -54,9 +54,7 @@ const categoryConfig: Record<
 };
 
 const Skills: React.FC = () => {
-  const [skillsData] = useState<SkillsData>(
-    skillsDataLocal as unknown as SkillsData
-  );
+  const [skillsData] = useState<SkillsData>(skillsDataLocal);
 
   const { technical, achievements, experience } = skillsData;
 
@@ -116,7 +114,7 @@ const Skills: React.FC = () => {
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100 dark:border-white/[0.08]">
                     <div>
                       <span className="px-3 py-1 text-xs font-mono font-semibold rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
-                        Production Internship
+                        {exp.badge || "Experience"}
                       </span>
                       <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-2">
                         {exp.role}

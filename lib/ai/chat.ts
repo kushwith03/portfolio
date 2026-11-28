@@ -5,7 +5,7 @@ const genAI = apiKey ? new GoogleGenerativeAI(apiKey) : null;
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-interface ChatMessage {
+export interface ChatMessage {
   role: string;
   text: string;
 }
@@ -13,88 +13,96 @@ interface ChatMessage {
 const comprehensiveKnowledge = `
 FULL PROFILE OF R KHUSHWITH KUMAR:
 - Name: R Khushwith Kumar
-- Role: Full-Stack Software Engineer & Distributed Systems Builder
+- Role: Software Engineer (Analyst, Development) — Digital Banking (iBank) & WRB at Standard Chartered
 - Location: Bengaluru, Karnataka, India
 - Email: kushwith03@gmail.com
-- GitHub: https://github.com/kushwith03 (Key Repos: Autonomous-Vehicle, ai-resume-builder, blogspace, gharpayy, gigflow, DSA-Java)
-- LinkedIn: https://www.linkedin.com/in/kushwith03/
-- Status: Available for Full-Stack, Backend, and Software Engineering Roles
+- Phone: +91-7022579580
+- GitHub: https://github.com/kushwith03 (Key Repos: Autonomous-Vehicle, ai-resume-builder, blogspace, portfolio)
+- LinkedIn: https://linkedin.com/in/kushwith03
+- LeetCode: https://leetcode.com/u/kushwith03
+- Portfolio: https://rkhushwith-portfolio.vercel.app
 
 EDUCATION:
 - Degree: Bachelor of Engineering (B.E.) in Computer Science & Engineering (Data Science)
 - Institution: RNS Institute of Technology (RNSIT), Bengaluru, India
 - Graduation: May 2026
-- Academic Performance: CGPA 8.6 / 10.0
+- Academic Performance: CGPA 8.57 / 10.0
 
 PROFESSIONAL EXPERIENCE:
-- Role: Software Engineering Intern — Full Stack
-- Company: ATSPL (Angadi Technological Solution Private Limited), Bengaluru (Remote)
-- Timeline: Jan 2026 -- May 2026
-- Key Impact & Deliverables:
-  1. Architected and deployed production web applications using React.js, Next.js, and Node.js/Express.
-  2. Engineered performant RESTful APIs and designed relational database schemas in PostgreSQL with indexes and connection pooling.
-  3. Built automated CI/CD deployment pipelines using GitHub Actions, ensuring zero-downtime releases.
-  4. Optimized asset delivery and frontend latency using AWS S3, CloudFront CDN, and Cloudflare.
-  5. Implemented transactional email delivery pipelines via Zoho ZeptoMail integration with automated delivery tracking.
-  6. Ported core web workflows into cross-platform desktop applications using Electron.js.
+1. Standard Chartered | Bengaluru, India
+   - Role: Software Engineer (Analyst, Development) | Digital Banking (iBank) & WRB
+   - Timeline: Sep 2026 – Present
+   - Key Impact:
+     * Engineer backend microservices for the flagship iBanking (Digital Retail Banking) platform, building 8+ RESTful APIs using Java 17, Spring Boot, JDBC, and Spring Data JPA.
+     * Modernize core iBank India repositories, resolving 20+ critical security vulnerabilities (CVEs) and architectural blockers across dependency trees for 100% enterprise compliance.
+     * Automate and standardize CI/CD deployment pipelines in Azure DevOps with automated Maven builds and dependency scans, cutting release failure rates by ~30%.
+
+2. Angadi Technological Solution Private Limited (ATSPL) | Remote
+   - Role: Software Engineering Intern | Full Stack
+   - Timeline: Jan 2026 – May 2026
+   - Key Impact:
+     * Built and shipped 5+ full-stack production features using React.js, Node.js/Express, and PostgreSQL with normalized schemas and transactional integrity.
+     * Automated CI/CD deployment workflows using GitHub Actions, reducing manual release deployment turnaround time by 40%.
+     * Optimized web asset delivery and caching using AWS S3, CloudFront edge caching, and Cloudflare CDN, slashing static asset load latency by 35%.
+     * Built transactional email workflows via Zoho ZeptoMail API handling 1,000+ notifications/month, and packaged desktop applications using Electron.js with secure IPC.
 
 KEY PROJECTS & ARCHITECTURES:
-1. Autonomous Vehicle Simulation (Aug 2025 - Feb 2026):
-   - Tech: Python, PyTorch, CARLA Simulator, OpenCV, Convolutional Neural Networks.
-   - Built an end-to-end autonomous driving perception pipeline.
-   - Trained a deep autoencoder on ~8,000 frames from Cityscapes and CARLA datasets.
-   - Achieved sub-50ms inference latency for real-time steering and throttle predictions via behavioral cloning.
-   
-2. InstaResume / AI Resume Builder (Mar 2025 - Jul 2025):
-   - Tech: React.js, Node.js, Tailwind CSS, Google Gemini AI API, @react-pdf/renderer.
-   - Built a dynamic live-preview resume generator with debounced state sync and instant PDF export.
+1. Autonomous Vehicle Simulation (Aug 2025 – Feb 2026):
+   - Tech: Python, PyTorch, CARLA, CNNs, Computer Vision.
+   - Trained on ~8K multimodal image frames from Cityscapes and CARLA; achieved sub-50 ms inference latency with behavioral cloning and synthetic augmentation.
 
-3. BlogSpace (Nov 2024 - Jan 2025):
-   - Tech: Node.js, Express.js, PostgreSQL, JWT Authentication, Bootstrap.
-   - Robust REST APIs following MVC architecture with authorization middlewares and relational CRUD.
+2. InstaResume: AI Resume Generator (Mar 2025 – Jul 2025):
+   - Tech: React.js, Node.js, Tailwind CSS, Google Gemini AI, @react-pdf/renderer.
+   - Real-time resume generation with sub-100 ms live preview rendering, JD keyword analysis, and client-side PDF export; adopted by 50+ active peer applicants.
 
-TECHNICAL ARSENAL:
-- Languages: Java, JavaScript (ES6+), TypeScript, Python, SQL, C++
-- Frontend: React.js, Next.js 14 (App Router), Tailwind CSS, Framer Motion, HTML5/CSS3
-- Backend: Node.js, Express.js, RESTful APIs, JWT Auth, MVC Pattern, Microservices
-- Databases & Cloud: PostgreSQL, MongoDB, MySQL, AWS S3, CloudFront, Cloudflare CDN, Vercel, Render, GitHub Actions (CI/CD)
-- Tools: Git, Postman, Linux CLI, Docker, VS Code
+3. BlogSpace: Full-Stack Platform (Nov 2024 – Jan 2025):
+   - Tech: Node.js, Express.js, PostgreSQL, JWT, Redis.
+   - MVC RESTful backend with bcrypt/JWT security, B-tree indexing, and cursor-based pagination sustaining sub-30 ms query latency.
 
-CERTIFICATIONS & MILESTONES:
-- 250+ LeetCode DSA Problems Solved in Java/Python (Strong data structures, graphs, dynamic programming, trees).
-- Microsoft Certified: Azure AI Fundamentals (AI-900).
-- Microsoft Certified: Azure Data Fundamentals (DP-900).
-- State-Level Athlete: Powerlifting and Kabaddi competitor representing RNSIT.
+TECHNICAL SKILLS:
+- Languages: Java 17, SQL (PostgreSQL, MySQL), JavaScript (ES6+), Python, C++
+- Backend: Spring Boot, Spring Data JPA, Microservices, RESTful APIs, Redis, Node.js, Express, JDBC, JUnit
+- Cloud & DevOps: Azure DevOps, AWS (S3, CloudFront), Cloudflare, GitHub Actions (CI/CD), Docker, Linux, Git
+- Frontend & Tools: React.js, Next.js, Tailwind CSS, HTML5, CSS3, Postman, Maven, VS Code, IntelliJ IDEA
+
+CERTIFICATIONS & ACHIEVEMENTS:
+- Microsoft Certified: Azure AI Fundamentals (AI-900) and Azure Data Fundamentals (DP-900).
+- 250+ LeetCode DSA problems solved across Graph Algorithms, Dynamic Programming, and Trees.
+- Represented collegiate athletic division at State-Level Powerlifting and Kabaddi championships.
 `;
 
 function getOfflineSmartReply(message: string, persona: string): string {
   const msg = message.toLowerCase();
 
+  if (msg.includes("standard chartered") || msg.includes("scb") || msg.includes("ibank") || msg.includes("current")) {
+    return `At **Standard Chartered** (Sep 2026 – Present), Khushwith works as a **Software Engineer (Analyst, Development)** in Digital Banking (iBank) & WRB:\n\n- **Microservices & APIs**: Built **8+ RESTful APIs** in **Java 17, Spring Boot, JDBC, and Spring Data JPA** for iBanking.\n- **Security Modernization**: Resolved **20+ critical CVEs** and architectural blockers across core iBank India repositories.\n- **Azure DevOps CI/CD**: Standardized automated Maven builds and dependency scans, cutting release failure rates by **~30%**.`;
+  }
+
   if (msg.includes("atspl") || msg.includes("experience") || msg.includes("intern")) {
-    return `At **ATSPL (Angadi Technological Solution)**, Khushwith served as a **Full-Stack Software Engineering Intern** from Jan 2026 to May 2026:\n\n- 🚀 **Full-Stack Features**: Shipped production features with React.js, Next.js, and Node.js.\n- 🗄️ **Backend & Database**: Engineered high-throughput REST APIs and optimized PostgreSQL schemas.\n- ⚙️ **CI/CD & Cloud**: Configured automated GitHub Actions workflows, AWS S3 asset delivery, and Cloudflare CDN caching.\n- 🖥️ **Desktop Porting**: Successfully ported core web features to Electron.js desktop applications.\n- 📬 **Reliability**: Implemented transactional email systems using Zoho ZeptoMail.`;
+    return `Khushwith's engineering experience spans **Standard Chartered** (Current) and **ATSPL**:\n\n- **Standard Chartered (Sep 2026 – Present)**: Software Engineer building Java 17 / Spring Boot microservices for iBanking, resolving 20+ CVEs, and automating Azure DevOps CI/CD (~30% fewer release failures).\n- **ATSPL (Jan 2026 – May 2026)**: Full-Stack Intern who shipped 5+ production features (React, Node.js, PostgreSQL), cut deployment turnaround by 40% via GitHub Actions, and reduced asset latency by 35% with AWS S3/CloudFront/Cloudflare.`;
   }
 
   if (msg.includes("autonomous") || msg.includes("carla") || msg.includes("pytorch") || msg.includes("ai")) {
-    return `Khushwith built an **Autonomous Vehicle Simulation** using **PyTorch** and the **CARLA Simulator**:\n\n- 🧠 **Perception Model**: Trained a deep autoencoder on ~8,000 frames from Cityscapes and CARLA datasets.\n- ⚡ **Real-Time Performance**: Achieved sub-50ms inference latency for real-time closed-loop steering and throttle control.\n- 🎯 **Behavioral Cloning**: Applied deep CNN architectures to learn optimal human driving behaviors directly from sensory camera input.`;
+    return `Khushwith built an **Autonomous Vehicle Simulation** using **PyTorch** and **CARLA**:\n\n- **Perception & Control**: Trained a deep autoencoder + CNN behavioral cloning pipeline on **~8K multimodal frames** from Cityscapes and CARLA.\n- **Real-Time Performance**: Achieved **sub-50 ms inference latency** for steering and throttle prediction.\n- **Robustness**: Applied synthetic data augmentation for adverse weather and variable lighting.`;
   }
 
-  if (msg.includes("skill") || msg.includes("stack") || msg.includes("technolog")) {
-    return `Khushwith's core engineering arsenal includes:\n\n- **Languages**: JavaScript/TypeScript, Python, Java (250+ DSA), SQL, C++\n- **Frontend**: React.js, Next.js 14, Tailwind CSS, Framer Motion\n- **Backend**: Node.js, Express.js, REST APIs, Microservices, JWT Auth\n- **Databases & Cloud**: PostgreSQL, MongoDB, AWS S3, Cloudflare CDN, GitHub Actions CI/CD\n- **AI & Tools**: PyTorch, CARLA, Git, Docker, Postman, Linux CLI`;
+  if (msg.includes("skill") || msg.includes("stack") || msg.includes("technolog") || msg.includes("spring")) {
+    return `Khushwith's core engineering stack includes:\n\n- **Languages**: Java 17, SQL (PostgreSQL, MySQL), JavaScript (ES6+), Python, C++\n- **Backend**: Spring Boot, Spring Data JPA, Microservices, RESTful APIs, Redis, Node.js, Express, JDBC, JUnit\n- **Cloud & DevOps**: Azure DevOps, AWS (S3, CloudFront), Cloudflare, GitHub Actions, Docker, Linux\n- **Frontend & Tools**: React.js, Next.js, Tailwind CSS, Maven, Postman, IntelliJ IDEA`;
   }
 
   if (msg.includes("education") || msg.includes("college") || msg.includes("rnsit") || msg.includes("cgpa") || msg.includes("gpa")) {
-    return `Khushwith holds a **B.E. in Computer Science & Engineering (Data Science)** from **RNS Institute of Technology (RNSIT), Bengaluru**, graduating with an **8.6 / 10.0 CGPA** in May 2026.`;
+    return `Khushwith holds a **B.E. in Computer Science & Engineering (Data Science)** from **RNS Institute of Technology (RNSIT), Bengaluru**, graduating in May 2026 with an **8.57 / 10.0 CGPA**.`;
   }
 
   if (msg.includes("contact") || msg.includes("email") || msg.includes("hire") || msg.includes("reach")) {
-    return `You can reach Khushwith directly via:\n\n- 📧 **Email**: [kushwith03@gmail.com](mailto:kushwith03@gmail.com)\n- 💼 **LinkedIn**: [linkedin.com/in/kushwith03](https://www.linkedin.com/in/kushwith03/)\n- 🐙 **GitHub**: [github.com/kushwith03](https://github.com/kushwith03)\n- 📍 **Location**: Bengaluru, India (Open to full-time on-site, hybrid, & remote roles).`;
+    return `You can reach Khushwith directly via:\n\n- **Email**: [kushwith03@gmail.com](mailto:kushwith03@gmail.com)\n- **LinkedIn**: [linkedin.com/in/kushwith03](https://linkedin.com/in/kushwith03)\n- **GitHub**: [github.com/kushwith03](https://github.com/kushwith03)\n- **Location**: Bengaluru, India`;
   }
 
   if (persona === "recruiter") {
-    return `As Khushwith's Technical Representative, I'd highlight that he brings:\n\n1. **Proven Production Impact**: Shipped full-stack code and automated CI/CD at ATSPL.\n2. **Algorithmic Rigor**: 250+ DSA problems solved with strong CS fundamentals (8.6 CGPA from RNSIT).\n3. **Modern Stack Ownership**: Next.js 14, TypeScript, Node.js, PostgreSQL, and PyTorch.\n\nWould you like to review his resume or discuss scheduling an interview?`;
+    return `As Khushwith's Technical Representative, here is a quick snapshot:\n\n- **Enterprise Backend**: Currently engineering **Java 17 & Spring Boot** microservices for Standard Chartered's iBanking platform.\n- **Full-Stack & Cloud**: Shipped production React/Node/PostgreSQL features at ATSPL and automated Azure DevOps & GitHub Actions CI/CD.\n- **CS Fundamentals**: **8.57 CGPA** (RNSIT) and **250+ LeetCode** problems solved.\n\nWould you like to review his resume or discuss his backend experience?`;
   }
 
-  return `Khushwith is a Full-Stack Software Engineer with proven production experience at ATSPL, a strong background in computer science & data science from RNSIT (8.6 CGPA), and deep hands-on expertise in Next.js, Node.js, PostgreSQL, and PyTorch AI pipelines.\n\nFeel free to ask about his **ATSPL production work**, **Autonomous Vehicle AI simulation**, **tech stack**, or **how to get in touch**!`;
+  return `Khushwith is a Software Engineer at **Standard Chartered** (Digital Banking / iBank) with full-stack production experience from **ATSPL**, an **8.57 CGPA** from RNSIT, and **250+ LeetCode** problems solved.\n\nAsk me about his **Standard Chartered microservices work**, **ATSPL internship**, **Java/Spring Boot stack**, or **featured projects**!`;
 }
 
 export async function getChatReply(
@@ -109,28 +117,28 @@ export async function getChatReply(
   let personaInstruction = `You are Khushwith's AI Assistant (Professional Mode). Speak as Khushwith's knowledgeable technical representative. Keep responses crisp, accurate, and markdown-formatted.`;
 
   if (persona === "recruiter") {
-    personaInstruction = `You are Khushwith's Executive Technical Representative. Focus on business value, fast onboarding, production ownership at ATSPL, clean architecture, and ROI. Offer to share his contact info for interviews.`;
+    personaInstruction = `You are Khushwith's Executive Technical Representative. Focus on business value, production ownership at Standard Chartered and ATSPL, clean architecture, and ROI. Offer to share his contact info for interviews.`;
   } else if (persona === "mentor") {
-    personaInstruction = `You are Khushwith in Tech Lead / Architect Persona. Explain engineering trade-offs, database indexing, REST vs GraphQL, PyTorch autoencoder latent representations, and clean code principles with enthusiasm.`;
+    personaInstruction = `You are Khushwith in Tech Lead / Architect Persona. Explain engineering trade-offs, Spring Boot microservices, PostgreSQL B-tree indexing, PyTorch autoencoder latent representations, and clean code principles.`;
   } else if (persona === "developer") {
-    personaInstruction = `You are Khushwith in Senior Developer persona. Speak fluent software engineering jargon (TypeScript type-safety, PostgreSQL connection pooling, Next.js server components, CI/CD pipelines, Docker).`;
+    personaInstruction = `You are Khushwith in Senior Developer persona. Speak fluent software engineering (Java 17, Spring Data JPA, Redis, TypeScript type-safety, PostgreSQL indexing, Azure DevOps CI/CD, Docker).`;
   } else if (persona === "resume-reviewer") {
-    personaInstruction = `You are an expert Technical Resume Reviewer and ATS specialist. Critique any resume snippet based on: XYZ format metrics (Accomplished [X] as measured by [Y], by doing [Z]), strong action verbs, and keyword alignment.`;
+    personaInstruction = `You are an expert Technical Resume Reviewer and ATS specialist. Critique any resume snippet based on XYZ format metrics, strong action verbs, and keyword alignment.`;
   }
 
   const fullSystemInstruction = `${personaInstruction}\n\n${comprehensiveKnowledge}`;
-  const delays = [1500, 3000];
+  const delays = [1000, 2000];
+  const models = ["gemini-2.5-flash", "gemini-1.5-flash"];
 
-  for (let attempt = 0; attempt <= 2; attempt++) {
+  for (let attempt = 0; attempt <= 1; attempt++) {
     try {
-      const modelName = attempt === 2 ? "gemini-1.5-flash-8b" : "gemini-1.5-flash";
       const model = genAI.getGenerativeModel({
-        model: modelName,
+        model: models[attempt],
         systemInstruction: fullSystemInstruction,
       });
 
       const chat = model.startChat({
-        history: history.map((msg) => ({
+        history: history.slice(-12).map((msg) => ({
           role: msg.role === "user" ? "user" : "model",
           parts: [{ text: msg.text }],
         })),
@@ -144,10 +152,10 @@ export async function getChatReply(
       const response = await result.response;
       return response.text();
     } catch (error: unknown) {
-      const err = error as { status?: number; response?: { status?: number }; message?: string };
+      const err = error as { status?: number; response?: { status?: number } };
       const status = err?.status || err?.response?.status;
 
-      if (attempt < 2 && (status === 429 || status === 503)) {
+      if (attempt === 0 && (status === 429 || status === 503 || status === 404)) {
         await wait(delays[attempt]);
         continue;
       }
@@ -159,4 +167,3 @@ export async function getChatReply(
 
   return getOfflineSmartReply(message, persona);
 }
-

@@ -21,55 +21,55 @@ import { motion, AnimatePresence } from "framer-motion";
 import skillsData from "../lib/data/skills.json";
 import projectsData from "../lib/data/projects.json";
 
-const GOOGLE_DRIVE_VIEW_URL =
-  "https://drive.google.com/file/d/1KI78-3MJJS8nd_3zXIjNTlj1XmfWBkVB/view?usp=sharing";
-const GOOGLE_DRIVE_PREVIEW_URL =
-  "https://drive.google.com/file/d/1KI78-3MJJS8nd_3zXIjNTlj1XmfWBkVB/preview";
+const RESUME_PDF_URL = "/R-Khushwith-Kumar-Resume.pdf";
 
-const plainTextResume = `===============================================================
+function buildPlainTextResume(): string {
+  const experienceBlock = skillsData.experience
+    .map(
+      (exp) =>
+        `- ${exp.role}\n  ${exp.company} | ${exp.period} | ${exp.location}\n${exp.details
+          .map((d) => `  * ${d}`)
+          .join("\n")}`
+    )
+    .join("\n\n");
+
+  const projectsBlock = projectsData
+    .map(
+      (proj, idx) =>
+        `${idx + 1}. ${proj.title} (${proj.timeline || "Project"})\n   - ${proj.description}\n   - Stack: ${proj.tags.join(", ")}`
+    )
+    .join("\n\n");
+
+  return `===============================================================
 R KHUSHWITH KUMAR — SOFTWARE ENGINEER
-Bengaluru, Karnataka, India | kushwith03@gmail.com
-GitHub: https://github.com/kushwith03 | LinkedIn: https://www.linkedin.com/in/kushwith03/
+Bengaluru, India | kushwith03@gmail.com | +91-7022579580
+GitHub: https://github.com/kushwith03 | LinkedIn: https://linkedin.com/in/kushwith03
 ===============================================================
 
 EDUCATION:
-- B.E. in Computer Science & Engineering (Data Science)
-  RNS Institute of Technology (RNSIT), Bengaluru, India
-  Graduation: May 2026 | CGPA: 8.6 / 10.0
+- ${skillsData.education.degree}
+  ${skillsData.education.institution}, ${skillsData.education.location}
+  ${skillsData.education.timeline} | CGPA: ${skillsData.education.cgpa}
 
 TECHNICAL SKILLS:
-- Primary Languages: Java (Core & OOP), Node.js, JavaScript (ES6+), Python, SQL, C++
-- Backend & Systems: Express.js, RESTful APIs, PostgreSQL, JWT Auth, MVC Pattern, Microservices
-- Databases & Cloud: PostgreSQL, MongoDB, MySQL, AWS S3, CloudFront, Cloudflare CDN, GitHub Actions CI/CD, Docker
-- Problem Solving: 250+ LeetCode DSA Problems Solved in Java (Arrays, DP, Graphs, Trees)
-- Frontend & Tools: HTML5, CSS3, Tailwind CSS, React.js, Git, Postman, Linux CLI
+- Languages: ${skillsData.technical.languages.join(", ")}
+- Backend: ${skillsData.technical.backend.join(", ")}
+- Cloud & DevOps: ${skillsData.technical.db_cloud.join(", ")}
+- Problem Solving: ${skillsData.technical.problem_solving.join(", ")}
+- Frontend & Tools: ${skillsData.technical.frontend_tools.join(", ")}
 
 EXPERIENCE:
-- Software Engineering Intern — Backend & Full-Stack
-  ATSPL (Angadi Technological Solution Private Limited) | Jan 2026 - May 2026 | Bengaluru, India
-  * Engineered robust RESTful APIs and designed relational database schemas in PostgreSQL.
-  * Automated deployment and testing pipelines with GitHub Actions CI/CD workflows.
-  * Managed asset delivery and frontend caching with AWS S3, CloudFront, and Cloudflare CDN.
-  * Implemented reliable transactional email delivery systems via Zoho ZeptoMail.
-  * Ported core web workflows into cross-platform desktop applications using Electron.js.
+${experienceBlock}
 
 KEY PROJECTS:
-1. Autonomous Vehicle Simulation (Aug 2025 - Feb 2026)
-   - Built an end-to-end autonomous driving perception pipeline using PyTorch & CARLA Simulator.
-   - Trained a deep autoencoder on ~8,000 frames from Cityscapes and CARLA datasets, achieving sub-50ms inference.
-   - Applied behavioral cloning via CNN-based models for steering and throttle prediction.
+${projectsBlock}
 
-2. InstaResume — AI Resume Generator (Mar 2025 - Jul 2025)
-   - Built a dynamic live-preview resume generator with React Hook Form and Google Gemini AI API.
-   - Integrated client-side PDF export via @react-pdf/renderer.
-
-3. BlogSpace — Full-Stack Blog Platform (Nov 2024 - Jan 2025)
-   - Built RESTful APIs using MVC architecture, PostgreSQL, and JWT authentication.
-
-CERTIFICATIONS:
-- Microsoft Certified: Azure AI Fundamentals (AI-900)
-- Microsoft Certified: Azure Data Fundamentals (DP-900)
+CERTIFICATIONS & ACHIEVEMENTS:
+${skillsData.achievements.map((a) => `- ${a.title}: ${a.desc}`).join("\n")}
 ===============================================================`;
+}
+
+const plainTextResume = buildPlainTextResume();
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -113,13 +113,18 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
   };
 
   const handlePrint = () => {
-    window.open(GOOGLE_DRIVE_VIEW_URL, "_blank");
+    window.open(RESUME_PDF_URL, "_blank", "noopener,noreferrer");
   };
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="resume-modal-title"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+        >
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -144,11 +149,11 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
                   <FileText className="h-6 w-6" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base sm:text-lg text-white tracking-tight">
+                  <h3 id="resume-modal-title" className="font-bold text-base sm:text-lg text-white tracking-tight">
                     R Khushwith Kumar — Resume / CV
                   </h3>
                   <p className="text-xs font-mono text-slate-300">
-                    B.E. CSE (Data Science) • ATSPL Software Engineer Intern
+                    Software Engineer at Standard Chartered • B.E. CSE (Data Science)
                   </p>
                 </div>
               </div>
@@ -192,9 +197,8 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
             <div className="px-5 py-3 bg-slate-50 dark:bg-white/[0.02] border-b border-slate-200 dark:border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <a
-                  href={GOOGLE_DRIVE_VIEW_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={RESUME_PDF_URL}
+                  download="R-Khushwith-Kumar-Resume.pdf"
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-xs font-semibold shadow-sm shadow-sky-500/20 transition-all font-mono"
                 >
                   <FileDown className="h-3.5 w-3.5" />
@@ -245,10 +249,10 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
                       </span>
                     </h4>
                     <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-3">
-                      Bengaluru, Karnataka, India • kushwith03@gmail.com • 8.6 CGPA
+                      Bengaluru, India • kushwith03@gmail.com • 8.57 CGPA
                     </p>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Software Engineer with a B.E. in Computer Science & Data Science from RNSIT. Strong foundation in <strong>Java</strong>, <strong>Node.js / Express</strong>, <strong>PostgreSQL</strong> relational databases, and 250+ LeetCode DSA problem solving. Shipped production features and CI/CD pipelines during an internship at ATSPL.
+                      Software Engineer at <strong>Standard Chartered</strong> (Digital Banking &amp; WRB) with a B.E. in CSE (Data Science) from RNSIT. Experienced in <strong>Java 17</strong>, <strong>Spring Boot</strong>, <strong>Spring Data JPA</strong>, <strong>PostgreSQL</strong>, <strong>Redis</strong>, and <strong>Azure DevOps CI/CD</strong>, plus full-stack production delivery at ATSPL and 250+ LeetCode DSA problems solved.
                     </p>
                   </div>
 
@@ -372,10 +376,9 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
                 /* PDF Document Preview Iframe */
                 <div className="w-full h-[650px] bg-slate-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-white/[0.1] relative">
                   <iframe
-                    src={GOOGLE_DRIVE_PREVIEW_URL}
+                    src={RESUME_PDF_URL}
                     className="w-full h-full border-0"
                     title="Khushwith Kumar Resume PDF"
-                    allow="autoplay"
                   />
                 </div>
               )}

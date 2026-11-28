@@ -87,13 +87,13 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 <span className="text-sky-600 dark:text-sky-400 inline-block">
                   <TypeAnimation
                     sequence={[
-                      "Java & Backend Engineer",
+                      "Java & Spring Boot Engineer",
                       1500,
-                      "Node.js & Express Architect",
+                      "Digital Banking Microservices",
+                      1500,
+                      "Node.js & PostgreSQL Architect",
                       1500,
                       "250+ DSA in Java",
-                      1500,
-                      "PostgreSQL & System Design",
                       1500,
                       "AI & CARLA Builder",
                       1500,
@@ -110,7 +110,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               variants={itemVariants}
               className="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed font-normal"
             >
-              Computer Science & Data Science graduate from <strong>RNSIT (8.6 CGPA)</strong>. Specialized in building robust backend services with <strong>Java, Node.js & PostgreSQL</strong>, RESTful microservices, and solving 250+ algorithmic data structure problems.
+              Software Engineer at <strong>Standard Chartered</strong> &amp; CSE (Data Science) graduate from <strong>RNSIT (8.57 CGPA)</strong>. Building enterprise microservices with <strong>Java 17, Spring Boot &amp; PostgreSQL</strong>, CI/CD pipelines, and full-stack systems.
             </motion.p>
 
             {/* Action Buttons */}
@@ -240,10 +240,10 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                         <span className="w-2 h-2 rounded-full bg-emerald-400" />
                       </h3>
                       <p className="text-xs font-mono text-sky-600 dark:text-sky-400 mt-0.5">
-                        Backend &amp; Full-Stack Software Engineer
+                        Software Engineer (iBank &amp; WRB)
                       </p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                        ATSPL Intern • RNSIT B.E. (CSE Data Science)
+                        Standard Chartered • RNSIT B.E. (CSE)
                       </p>
                     </div>
                   </div>
@@ -252,7 +252,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   <div className="grid grid-cols-3 gap-2.5 text-center">
                     <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06]">
                       <p className="text-lg font-bold font-mono text-sky-500 dark:text-sky-400">
-                        8.6
+                        8.57
                       </p>
                       <p className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
                         CGPA
@@ -270,10 +270,10 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
                     <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06]">
                       <p className="text-lg font-bold font-mono text-emerald-500 dark:text-emerald-400">
-                        ATSPL
+                        SCB
                       </p>
                       <p className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
-                        Production
+                        iBank APIs
                       </p>
                     </div>
                   </div>
@@ -281,16 +281,16 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   {/* Core Architecture Badges */}
                   <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap gap-1.5">
                     <span className="px-2.5 py-1 text-[11px] font-mono rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-300 border border-sky-500/20">
-                      Java (Core &amp; OOP)
+                      Java 17 &amp; Spring Boot
                     </span>
                     <span className="px-2.5 py-1 text-[11px] font-mono rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
                       Node.js &amp; Express
                     </span>
                     <span className="px-2.5 py-1 text-[11px] font-mono rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/20">
-                      PostgreSQL &amp; SQL
+                      PostgreSQL &amp; Redis
                     </span>
                     <span className="px-2.5 py-1 text-[11px] font-mono rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">
-                      AWS S3 &amp; Cloudflare
+                      Azure DevOps &amp; AWS
                     </span>
                   </div>
                 </div>
@@ -308,17 +308,17 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   </div>
                   <div className="pl-4">
                     <span className="text-slate-600 dark:text-slate-400">primaryLangs:</span> [
-                    <span className="text-amber-500 dark:text-amber-400">&quot;Java&quot;</span>,{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&quot;Node.js&quot;</span>,{" "}
+                    <span className="text-amber-500 dark:text-amber-400">&quot;Java 17&quot;</span>,{" "}
                     <span className="text-amber-500 dark:text-amber-400">&quot;SQL&quot;</span>,{" "}
+                    <span className="text-amber-500 dark:text-amber-400">&quot;JavaScript&quot;</span>,{" "}
                     <span className="text-amber-500 dark:text-amber-400">&quot;Python&quot;</span>],
                   </div>
                   <div className="pl-4">
                     <span className="text-slate-600 dark:text-slate-400">coreBackend:</span> [
-                    <span className="text-amber-500 dark:text-amber-400">&quot;Express.js&quot;</span>,{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&quot;REST APIs&quot;</span>,{" "}
+                    <span className="text-amber-500 dark:text-amber-400">&quot;Spring Boot&quot;</span>,{" "}
+                    <span className="text-amber-500 dark:text-amber-400">&quot;JPA&quot;</span>,{" "}
                     <span className="text-amber-500 dark:text-amber-400">&quot;PostgreSQL&quot;</span>,{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&quot;JWT Auth&quot;</span>],
+                    <span className="text-amber-500 dark:text-amber-400">&quot;Redis&quot;</span>],
                   </div>
                   <div className="pl-4">
                     <span className="text-slate-600 dark:text-slate-400">dsaProblems:</span>{" "}
@@ -326,8 +326,8 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   </div>
                   <div className="pl-4">
                     <span className="text-slate-600 dark:text-slate-400">cloudAndOps:</span> [
+                    <span className="text-amber-500 dark:text-amber-400">&quot;Azure DevOps&quot;</span>,{" "}
                     <span className="text-amber-500 dark:text-amber-400">&quot;AWS S3&quot;</span>,{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&quot;CloudFront&quot;</span>,{" "}
                     <span className="text-amber-500 dark:text-amber-400">&quot;GitHub Actions&quot;</span>],
                   </div>
                   <div>&#125;;</div>
