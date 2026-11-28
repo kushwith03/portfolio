@@ -120,148 +120,119 @@ const EngineeringStats: React.FC = () => {
     fetchStats();
   }, []);
 
+  const totalSolved = Math.max(1, stats.leetcode.total_solved);
+  const easyPct = Math.round((stats.leetcode.breakdown.easy.count / totalSolved) * 100);
+  const medPct = Math.round((stats.leetcode.breakdown.medium.count / totalSolved) * 100);
+  const hardPct = Math.max(0, 100 - easyPct - medPct);
+
   return (
     <section
       id="engineering-stats"
-      className="py-20 bg-[#f8fafc] dark:bg-[#030712] transition-colors duration-300 relative overflow-hidden"
+      className="py-24 bg-white dark:bg-[#0E1013] transition-colors duration-300 border-b border-zinc-200/80 dark:border-white/[0.06]"
     >
-      {/* Ambient glow backgrounds */}
-      <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-sky-500/5 dark:bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-indigo-500/5 dark:bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Editorial Header */}
+        <div className="flex items-center gap-3 mb-4">
+          <span className="text-xs font-mono font-semibold tracking-widest uppercase text-emerald-600 dark:text-emerald-400">
+            05 / Live Telemetry
+          </span>
+          <div className="h-px flex-1 bg-zinc-200 dark:bg-white/[0.08]" />
+          <button
+            type="button"
+            onClick={fetchStats}
+            title="Refresh Live Metrics"
+            aria-label="Refresh Live Metrics"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-[#121417] border border-zinc-200 dark:border-white/[0.08] text-xs font-mono text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+          >
+            <RefreshCw className={`h-3 w-3 ${isLoading ? "animate-spin text-emerald-500" : ""}`} />
+            <span>Sync</span>
+          </button>
+        </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900/[0.04] dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.1] text-sky-600 dark:text-sky-400 text-xs font-mono font-semibold uppercase tracking-wider mb-3">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            <span>Live Activity &amp; Problem Solving</span>
-            <button
-              onClick={fetchStats}
-              title="Refresh Live Metrics"
-              aria-label="Refresh Live Metrics"
-              className="ml-1 p-0.5 hover:text-sky-400 transition-colors"
-            >
-              <RefreshCw className={`h-3 w-3 ${isLoading ? "animate-spin text-sky-400" : ""}`} />
-            </button>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Engineering Telemetry
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-zinc-50 tracking-[-0.02em]">
+            GitHub &amp; LeetCode Metrics
           </h2>
-          <p className="mt-3 text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-            Real-time activity across GitHub repositories and LeetCode algorithmic benchmarks in Java.
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-md">
+            Live activity pulled from GitHub REST API and LeetCode GraphQL.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Dashboard Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          
-          {/* LEFT BENTO: GitHub Live Hub (7 cols) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* LEFT BENTO: GitHub Telemetry (7 cols) */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-7 bg-white/80 dark:bg-[#070e20]/80 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-white/[0.09] shadow-xl flex flex-col justify-between"
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7 bg-[#FAFAF8] dark:bg-[#121417] rounded-2xl p-6 sm:p-8 border border-zinc-200 dark:border-white/[0.08] flex flex-col justify-between"
           >
             <div>
-              {/* Header */}
-              <div className="flex items-center justify-between pb-5 border-b border-slate-100 dark:border-white/[0.06]">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-zinc-200 dark:border-white/[0.06]">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 bg-slate-900 dark:bg-white/[0.08] text-white rounded-2xl border border-slate-800 dark:border-white/[0.1] shadow-sm">
-                    <Github className="h-6 w-6" />
+                  <div className="p-2.5 bg-white dark:bg-[#181B20] text-zinc-900 dark:text-zinc-100 rounded-xl border border-zinc-200 dark:border-white/[0.08]">
+                    <Github className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      <span>GitHub Engineering Activity</span>
+                    <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                      GitHub Activity
                     </h3>
-                    <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                      @kushwith03 • Open Source & Production Code
+                    <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                      @kushwith03
                     </p>
                   </div>
                 </div>
 
-                <a
-                  href="https://github.com/kushwith03"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] hover:bg-sky-500/10 dark:hover:bg-sky-500/20 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 text-xs font-mono transition-all border border-slate-200/80 dark:border-white/[0.08]"
-                >
-                  <span>Profile</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-
-              {/* Quick Metrics Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 my-6">
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06]">
-                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400">Public Repos</p>
-                  <p className="text-2xl font-black text-slate-900 dark:text-white mt-1 font-mono">
-                    {stats.github.public_repos}+
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06]">
-                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400">Core Language</p>
-                  <p className="text-2xl font-black text-amber-500 dark:text-amber-400 mt-1 font-mono">
-                    Java
-                  </p>
-                </div>
-
-                <div className="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06]">
-                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400">CI/CD Pipeline</p>
-                  <p className="text-2xl font-black text-emerald-500 dark:text-emerald-400 mt-1 font-mono flex items-center gap-1.5">
-                    <span>100%</span>
-                    <span className="text-xs font-normal text-slate-400 font-sans">Automated</span>
-                  </p>
+                <div className="flex items-center gap-2 tabular-nums">
+                  <div className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#181B20] border border-zinc-200 dark:border-white/[0.06] text-xs font-mono">
+                    <span className="font-bold text-zinc-900 dark:text-zinc-100">{stats.github.public_repos}</span>
+                    <span className="text-zinc-500 dark:text-zinc-400 ml-1">Repos</span>
+                  </div>
+                  <div className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#181B20] border border-zinc-200 dark:border-white/[0.06] text-xs font-mono">
+                    <span className="font-bold text-emerald-600 dark:text-emerald-400">{stats.github.followers}</span>
+                    <span className="text-zinc-500 dark:text-zinc-400 ml-1">Followers</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Language Distribution Bar */}
-              <div className="mb-6">
-                <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">
-                  <span>Language Distribution</span>
-                  <span>4 Primary Languages</span>
+              {/* Language Bar */}
+              <div className="my-6">
+                <div className="flex justify-between items-center text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-2.5">
+                  <span>Language Distribution (Public Repos)</span>
+                  <span className="text-emerald-600 dark:text-emerald-400">Live</span>
                 </div>
-                <div className="h-3 w-full rounded-full overflow-hidden flex bg-slate-100 dark:bg-white/[0.06] p-0.5 border border-slate-200 dark:border-white/[0.08]">
+
+                <div className="h-2.5 w-full bg-zinc-200 dark:bg-[#0B0C0E] rounded-full overflow-hidden flex">
                   {stats.github.languages.map((lang) => (
                     <div
                       key={lang.name}
                       style={{ width: `${lang.percentage}%`, backgroundColor: lang.color }}
-                      className="h-full first:rounded-l-full last:rounded-r-full transition-all duration-500"
+                      className="h-full"
                       title={`${lang.name}: ${lang.percentage}%`}
                     />
                   ))}
                 </div>
-                <div className="flex flex-wrap gap-3 mt-2.5">
+
+                <div className="flex flex-wrap gap-x-4 gap-y-2 mt-3 tabular-nums">
                   {stats.github.languages.map((lang) => (
                     <div key={lang.name} className="flex items-center gap-1.5 text-xs font-mono">
                       <span
-                        className="h-2 w-2 rounded-full"
+                        className="w-2 h-2 rounded-full"
                         style={{ backgroundColor: lang.color }}
                       />
-                      <span className="text-slate-700 dark:text-slate-300 font-medium">
+                      <span className="text-zinc-700 dark:text-zinc-300 font-medium">
                         {lang.name}
                       </span>
-                      <span className="text-slate-400">{lang.percentage}%</span>
+                      <span className="text-zinc-500 dark:text-zinc-400">{lang.percentage}%</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Repositories Spotlight */}
+              {/* Pinned Repositories */}
               <div>
-                <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1.5">
-                  <FolderGit2 className="h-3.5 w-3.5 text-sky-400" />
+                <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-3 flex items-center gap-1.5">
+                  <FolderGit2 className="h-3.5 w-3.5 text-emerald-500" />
                   <span>Pinned Repositories</span>
                 </p>
 
@@ -272,18 +243,18 @@ const EngineeringStats: React.FC = () => {
                       href={repo.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.03] hover:bg-slate-100 dark:hover:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.06] hover:border-sky-400/40 transition-all group"
+                      className="p-3.5 rounded-xl bg-white dark:bg-[#181B20] border border-zinc-200 dark:border-white/[0.06] hover:border-emerald-500/40 transition-colors group"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono font-bold text-xs text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-sky-400 transition-colors">
+                        <span className="font-mono font-bold text-xs text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                           {repo.name}
                         </span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-sky-400 transition-colors" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400 group-hover:text-emerald-500 transition-colors" />
                       </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-1">
                         {repo.description}
                       </p>
-                      <span className="inline-block mt-2 px-2 py-0.5 text-[10px] font-mono rounded-md bg-slate-200/60 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
+                      <span className="inline-block mt-2 px-2 py-0.5 text-[10px] font-mono rounded bg-zinc-100 dark:bg-[#121417] text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-white/[0.06]">
                         {repo.language}
                       </span>
                     </a>
@@ -295,95 +266,95 @@ const EngineeringStats: React.FC = () => {
 
           {/* RIGHT BENTO: LeetCode DSA Benchmark (5 cols) */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-5 bg-white/80 dark:bg-[#070e20]/80 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-white/[0.09] shadow-xl flex flex-col justify-between"
+            transition={{ duration: 0.45, delay: 0.05 }}
+            className="lg:col-span-5 bg-[#FAFAF8] dark:bg-[#121417] rounded-2xl p-6 sm:p-8 border border-zinc-200 dark:border-white/[0.08] flex flex-col justify-between"
           >
             <div>
-              {/* Header */}
-              <div className="flex items-center justify-between pb-5 border-b border-slate-100 dark:border-white/[0.06]">
+              <div className="flex items-center justify-between pb-5 border-b border-zinc-200 dark:border-white/[0.06]">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 bg-amber-500/10 dark:bg-amber-500/20 text-amber-500 dark:text-amber-400 rounded-2xl border border-amber-500/20 shadow-sm">
-                    <Flame className="h-6 w-6" />
+                  <div className="p-2.5 bg-white dark:bg-[#181B20] text-amber-500 rounded-xl border border-zinc-200 dark:border-white/[0.08]">
+                    <Flame className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      <span>LeetCode DSA Mastery</span>
+                    <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                      LeetCode DSA
                     </h3>
-                    <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                      Primary Logic Language: {stats.leetcode.primary_lang}
+                    <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                      Primary: {stats.leetcode.primary_lang}
                     </p>
                   </div>
                 </div>
+
+                <span className="px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-400 text-xs font-mono font-semibold border border-amber-500/20 tabular-nums">
+                  {stats.leetcode.ranking_percentile}
+                </span>
               </div>
 
               {/* Total Solved Hero Banner */}
-              <div className="my-6 p-5 rounded-2xl bg-gradient-to-br from-amber-500/10 via-indigo-500/5 to-purple-500/10 border border-amber-500/20 flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                    Total Solved
+              <div className="my-6 p-5 rounded-xl bg-white dark:bg-[#181B20] border border-zinc-200 dark:border-white/[0.06] tabular-nums">
+                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Total Problems Solved
+                </span>
+                <div className="flex items-baseline gap-2 mt-1">
+                  <span className="text-4xl font-extrabold text-zinc-900 dark:text-zinc-50 font-mono">
+                    {stats.leetcode.total_solved}
                   </span>
-                  <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-4xl font-extrabold text-slate-900 dark:text-white font-mono">
-                      {stats.leetcode.total_solved}+
-                    </span>
-                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                      DSA Problems
-                    </span>
-                  </div>
+                  <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
+                    / {stats.leetcode.breakdown.easy.total + stats.leetcode.breakdown.medium.total + stats.leetcode.breakdown.hard.total}
+                  </span>
                 </div>
-                <div className="text-right font-mono">
-                  <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold border border-amber-500/30">
-                    {stats.leetcode.ranking_percentile}
-                  </span>
+
+                {/* Proportional Difficulty Bar */}
+                <div className="mt-4 h-2 w-full bg-zinc-200 dark:bg-[#0B0C0E] rounded-full overflow-hidden flex">
+                  <div style={{ width: `${easyPct}%` }} className="h-full bg-emerald-500" title={`Easy: ${easyPct}%`} />
+                  <div style={{ width: `${medPct}%` }} className="h-full bg-amber-500" title={`Medium: ${medPct}%`} />
+                  <div style={{ width: `${hardPct}%` }} className="h-full bg-rose-500" title={`Hard: ${hardPct}%`} />
                 </div>
               </div>
 
               {/* Difficulty Badges */}
-              <div className="grid grid-cols-3 gap-3 mb-6">
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] text-center">
-                  <p className="text-xs font-mono font-bold text-emerald-500 dark:text-emerald-400">Easy</p>
-                  <p className="text-lg font-bold text-slate-900 dark:text-white font-mono mt-0.5">
+              <div className="grid grid-cols-3 gap-3 mb-6 tabular-nums">
+                <div className="p-3 rounded-xl bg-white dark:bg-[#181B20] border border-zinc-200 dark:border-white/[0.06] text-center">
+                  <p className="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">Easy</p>
+                  <p className="text-lg font-bold text-zinc-900 dark:text-zinc-100 font-mono mt-0.5">
                     {stats.leetcode.breakdown.easy.count}
                   </p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] text-center">
-                  <p className="text-xs font-mono font-bold text-amber-500 dark:text-amber-400">Medium</p>
-                  <p className="text-lg font-bold text-slate-900 dark:text-white font-mono mt-0.5">
+                <div className="p-3 rounded-xl bg-white dark:bg-[#181B20] border border-zinc-200 dark:border-white/[0.06] text-center">
+                  <p className="text-xs font-mono font-semibold text-amber-600 dark:text-amber-400">Medium</p>
+                  <p className="text-lg font-bold text-zinc-900 dark:text-zinc-100 font-mono mt-0.5">
                     {stats.leetcode.breakdown.medium.count}
                   </p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06] text-center">
-                  <p className="text-xs font-mono font-bold text-rose-500 dark:text-rose-400">Hard</p>
-                  <p className="text-lg font-bold text-slate-900 dark:text-white font-mono mt-0.5">
+                <div className="p-3 rounded-xl bg-white dark:bg-[#181B20] border border-zinc-200 dark:border-white/[0.06] text-center">
+                  <p className="text-xs font-mono font-semibold text-rose-600 dark:text-rose-400">Hard</p>
+                  <p className="text-lg font-bold text-zinc-900 dark:text-zinc-100 font-mono mt-0.5">
                     {stats.leetcode.breakdown.hard.count}
                   </p>
                 </div>
               </div>
 
-              {/* Topic Mastery Progress Bars */}
-              <div className="space-y-3.5">
-                <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Topic Proficiency
+              {/* Topic Breakdown */}
+              <div className="space-y-3 tabular-nums">
+                <p className="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Core DSA Focus Areas
                 </p>
 
                 {stats.leetcode.categories.map((cat) => (
                   <div key={cat.name} className="space-y-1">
                     <div className="flex justify-between text-xs font-mono">
-                      <span className="text-slate-700 dark:text-slate-300 font-medium">{cat.name}</span>
-                      <span className="text-sky-500 dark:text-sky-400 font-bold">{cat.solved} Solved</span>
+                      <span className="text-zinc-700 dark:text-zinc-300 font-medium">{cat.name}</span>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{cat.solved} Solved</span>
                     </div>
-                    <div className="h-2 w-full bg-slate-100 dark:bg-white/[0.06] rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${cat.progress}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="h-full bg-gradient-to-r from-sky-400 via-indigo-500 to-amber-400 rounded-full"
+                    <div className="h-1.5 w-full bg-zinc-200 dark:bg-[#0B0C0E] rounded-full overflow-hidden">
+                      <div
+                        style={{ width: `${cat.progress}%` }}
+                        className="h-full bg-emerald-500 rounded-full"
                       />
                     </div>
                   </div>
@@ -391,7 +362,6 @@ const EngineeringStats: React.FC = () => {
               </div>
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>

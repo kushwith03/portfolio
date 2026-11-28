@@ -22,7 +22,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-white relative">
+    <main className="min-h-screen bg-[#FAFAF8] dark:bg-[#0B0C0E] relative">
       <Navbar onOpenResume={() => setIsResumeOpen(true)} />
       <Hero onOpenResume={() => setIsResumeOpen(true)} />
       <About />

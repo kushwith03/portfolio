@@ -51,46 +51,45 @@ const Contact: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-24 bg-[#f8fafc] dark:bg-[#030712] transition-colors duration-300 relative overflow-hidden"
+      className="py-24 bg-[#FAFAF8] dark:bg-[#0B0C0E] transition-colors duration-300"
     >
-      {/* Background ambient lighting */}
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-sky-500/5 dark:bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-3 mb-10">
+          <span className="text-xs font-mono font-semibold tracking-widest uppercase text-emerald-600 dark:text-emerald-400">
+            06 / Contact
+          </span>
+          <div className="h-px flex-1 bg-zinc-200 dark:bg-white/[0.08]" />
+        </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
-          className="grid lg:grid-cols-12 gap-12 max-w-6xl mx-auto"
-          initial={{ opacity: 0, y: 30 }}
+          className="grid lg:grid-cols-12 gap-12"
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.45 }}
         >
           {/* Info Side */}
           <div className="lg:col-span-5 space-y-6 flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900/[0.04] dark:bg-white/[0.05] border border-slate-200 dark:border-white/[0.1] text-sky-600 dark:text-sky-400 text-xs font-mono font-semibold uppercase tracking-wider mb-4">
-                <Mail className="h-3.5 w-3.5" />
-                <span>Contact Channels</span>
-              </div>
-              <h3 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 dark:text-zinc-50 tracking-[-0.02em]">
                 Let&apos;s build together.
-              </h3>
-              <p className="mt-4 text-base text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
-                Available for full-time software engineering roles, distributed backend architectures, and high-impact AI systems.
+              </h2>
+              <p className="mt-4 text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                Open to discussing backend engineering, Java/Spring Boot microservices, full-stack systems, and software engineering opportunities.
               </p>
             </div>
 
-            <div className="space-y-4">
-              {/* Direct Email Card with copy button */}
-              <div className="flex items-center justify-between p-5 bg-white/80 dark:bg-[#070e20]/80 backdrop-blur-2xl rounded-2xl border border-slate-200 dark:border-white/[0.09] shadow-sm">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between p-4 bg-white dark:bg-[#121417] rounded-xl border border-zinc-200 dark:border-white/[0.08]">
                 <div className="flex items-center gap-3.5">
-                  <div className="p-3 bg-sky-500/10 dark:bg-sky-500/15 border border-sky-500/20 text-sky-500 dark:text-sky-400 rounded-xl">
-                    <Mail className="h-5 w-5" />
+                  <div className="p-2.5 bg-zinc-100 dark:bg-[#181B20] border border-zinc-200 dark:border-white/[0.06] text-emerald-600 dark:text-emerald-400 rounded-lg">
+                    <Mail className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-mono text-slate-500 dark:text-slate-400">Direct Email</p>
+                    <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Direct Email</p>
                     <a
                       href="mailto:kushwith03@gmail.com"
-                      className="text-sm font-bold text-slate-900 dark:text-white hover:text-sky-400 font-mono transition-colors"
+                      className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 hover:text-emerald-600 dark:hover:text-emerald-400 font-mono transition-colors"
                     >
                       kushwith03@gmail.com
                     </a>
@@ -98,22 +97,23 @@ const Contact: React.FC = () => {
                 </div>
 
                 <button
+                  type="button"
                   onClick={copyEmail}
-                  className="p-2 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-600 dark:text-slate-300 transition-all text-xs"
+                  className="p-2 rounded-lg bg-zinc-100 dark:bg-[#181B20] hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-300 transition-colors text-xs"
                   title="Copy email address"
+                  aria-label="Copy email address"
                 >
-                  {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
+                  {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
                 </button>
               </div>
 
-              {/* Location Card */}
-              <div className="flex items-center gap-3.5 p-5 bg-white/80 dark:bg-[#070e20]/80 backdrop-blur-2xl rounded-2xl border border-slate-200 dark:border-white/[0.09] shadow-sm">
-                <div className="p-3 bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/20 text-indigo-500 dark:text-indigo-400 rounded-xl">
-                  <MapPin className="h-5 w-5" />
+              <div className="flex items-center gap-3.5 p-4 bg-white dark:bg-[#121417] rounded-xl border border-zinc-200 dark:border-white/[0.08]">
+                <div className="p-2.5 bg-zinc-100 dark:bg-[#181B20] border border-zinc-200 dark:border-white/[0.06] text-emerald-600 dark:text-emerald-400 rounded-lg">
+                  <MapPin className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-xs font-mono text-slate-500 dark:text-slate-400">Location</p>
-                  <p className="text-sm font-bold text-slate-900 dark:text-white font-mono">
+                  <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400">Location</p>
+                  <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 font-mono">
                     Bengaluru, Karnataka, India
                   </p>
                 </div>
@@ -122,16 +122,10 @@ const Contact: React.FC = () => {
           </div>
 
           {/* Form Side */}
-          <motion.div
-            className="lg:col-span-7 bg-white/90 dark:bg-[#070e20]/90 backdrop-blur-2xl rounded-3xl border border-slate-200 dark:border-white/[0.09] shadow-xl p-6 sm:p-8"
-            initial={{ opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15 }}
-          >
+          <div className="lg:col-span-7 bg-white dark:bg-[#121417] rounded-2xl border border-zinc-200 dark:border-white/[0.08] p-6 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="contact-name" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="contact-name" className="block text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                   Your Name
                 </label>
                 <input
@@ -141,13 +135,13 @@ const Contact: React.FC = () => {
                   required
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] focus:border-sky-400 focus:outline-none text-slate-900 dark:text-white text-sm transition-colors"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#FAFAF8] dark:bg-[#0B0C0E] border border-zinc-200 dark:border-white/[0.08] focus:border-emerald-500 focus:outline-none text-zinc-900 dark:text-zinc-100 text-sm transition-colors"
                   placeholder="e.g. Alex Morgan"
                 />
               </div>
 
               <div>
-                <label htmlFor="contact-email" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="contact-email" className="block text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                   Your Email
                 </label>
                 <input
@@ -157,13 +151,13 @@ const Contact: React.FC = () => {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] focus:border-sky-400 focus:outline-none text-slate-900 dark:text-white text-sm transition-colors"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#FAFAF8] dark:bg-[#0B0C0E] border border-zinc-200 dark:border-white/[0.08] focus:border-emerald-500 focus:outline-none text-zinc-900 dark:text-zinc-100 text-sm transition-colors"
                   placeholder="alex@company.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="contact-message" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="contact-message" className="block text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">
                   Message
                 </label>
                 <textarea
@@ -173,7 +167,7 @@ const Contact: React.FC = () => {
                   required
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] focus:border-sky-400 focus:outline-none text-slate-900 dark:text-white text-sm transition-colors resize-none"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#FAFAF8] dark:bg-[#0B0C0E] border border-zinc-200 dark:border-white/[0.08] focus:border-emerald-500 focus:outline-none text-zinc-900 dark:text-zinc-100 text-sm transition-colors resize-none"
                   placeholder="Hi Khushwith, I came across your portfolio and would love to connect regarding..."
                 />
               </div>
@@ -187,20 +181,20 @@ const Contact: React.FC = () => {
               <button
                 type="submit"
                 disabled={status === "loading" || status === "success"}
-                className={`w-full py-3.5 px-6 rounded-xl font-semibold text-sm shadow-lg transition-all flex items-center justify-center gap-2 border ${
+                className={`w-full py-3 px-6 rounded-xl font-semibold text-sm transition-colors flex items-center justify-center gap-2 ${
                   status === "success"
-                    ? "bg-emerald-600 text-white border-emerald-500"
-                    : "bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white border-sky-400/30 shadow-sky-500/20"
+                    ? "bg-emerald-600 text-white"
+                    : "bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white text-white dark:text-zinc-950"
                 } disabled:opacity-70 disabled:cursor-not-allowed`}
               >
                 {status === "loading" ? (
                   <span className="flex items-center gap-2 font-mono">
-                    <span className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <span className="h-4 w-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
                     Sending Message...
                   </span>
                 ) : status === "success" ? (
                   <span className="flex items-center gap-2 font-mono">
-                    <CheckCircle className="h-4 w-4 text-emerald-300" />
+                    <CheckCircle className="h-4 w-4" />
                     Message Sent Successfully!
                   </span>
                 ) : (
@@ -210,7 +204,7 @@ const Contact: React.FC = () => {
                 )}
               </button>
             </form>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
@@ -218,4 +212,3 @@ const Contact: React.FC = () => {
 };
 
 export default Contact;
-

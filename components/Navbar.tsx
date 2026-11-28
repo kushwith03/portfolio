@@ -77,21 +77,21 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
   return (
     <>
-      {/* Top ambient scroll progress line */}
+      {/* Top scroll progress hairline */}
       <div className="fixed top-0 left-0 right-0 h-[2px] z-[80] bg-transparent">
         <motion.div
-          className="h-full bg-gradient-to-r from-sky-400 via-indigo-500 to-purple-500 origin-[0%]"
+          className="h-full bg-emerald-500 origin-[0%]"
           style={{ scaleX: scrollYProgress }}
         />
       </div>
 
       {/* Floating Island Navigation Dock */}
-      <header className="fixed top-4 sm:top-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+      <header className="fixed top-4 sm:top-5 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
         <motion.div
-          initial={{ y: -30, opacity: 0 }}
+          initial={{ y: -24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/80 dark:bg-[#070e20]/80 backdrop-blur-2xl border border-gray-200/80 dark:border-white/[0.09] shadow-xl dark:shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-3.5 sm:px-5 py-2 rounded-full bg-white/90 dark:bg-[#121417]/90 backdrop-blur-xl border border-zinc-200 dark:border-white/[0.08] shadow-sm"
         >
           {/* Brand Monogram */}
           <button
@@ -100,16 +100,16 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             aria-label="Scroll to top"
             className="flex items-center gap-2 cursor-pointer group pr-1"
           >
-            <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-tr from-sky-500/20 to-indigo-500/20 border border-sky-400/30 group-hover:border-sky-400/60 transition-all duration-300">
-              <Code2 className="h-4 w-4 text-sky-400 group-hover:scale-110 transition-transform" />
+            <div className="relative flex items-center justify-center w-7 h-7 rounded-full bg-zinc-100 dark:bg-[#181B20] border border-zinc-200 dark:border-white/[0.08]">
+              <Code2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             </div>
-            <span className="hidden sm:inline font-bold text-sm tracking-tight text-gray-900 dark:text-white group-hover:text-sky-400 transition-colors">
-              Khushwith<span className="text-sky-400">.dev</span>
+            <span className="hidden sm:inline font-bold text-sm tracking-tight text-zinc-900 dark:text-zinc-100">
+              Khushwith<span className="text-emerald-600 dark:text-emerald-400">.dev</span>
             </span>
           </button>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-gray-100/60 dark:bg-white/[0.04] p-1 rounded-full border border-gray-200/40 dark:border-white/[0.04]">
+          <nav className="hidden md:flex items-center gap-1 bg-zinc-100/80 dark:bg-[#0B0C0E] p-1 rounded-full border border-zinc-200/80 dark:border-white/[0.06]">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.slice(1);
               return (
@@ -117,20 +117,20 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                   key={link.name}
                   href={link.href}
                   className={twMerge(
-                    "relative px-3.5 py-1 text-xs font-medium rounded-full transition-all duration-200",
+                    "relative px-3.5 py-1 text-xs font-medium rounded-full transition-colors duration-200",
                     isActive
-                      ? "text-white font-semibold"
-                      : "text-gray-600 dark:text-slate-400 hover:text-gray-900 dark:hover:text-white"
+                      ? "text-white dark:text-zinc-950 font-semibold"
+                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
                   )}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="nav-island-active"
-                      className="absolute inset-0 bg-gradient-to-r from-sky-500 to-indigo-600 rounded-full shadow-[0_0_12px_rgba(56,189,248,0.4)]"
+                      className="absolute inset-0 bg-zinc-900 dark:bg-zinc-100 rounded-full"
                       transition={{
                         type: "spring",
-                        stiffness: 400,
-                        damping: 32,
+                        stiffness: 420,
+                        damping: 34,
                       }}
                     />
                   )}
@@ -141,10 +141,11 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           </nav>
 
           {/* Right Action Icons */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5">
             <button
+              type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center gap-1 px-3 py-1 text-xs font-mono font-medium rounded-full bg-slate-100 dark:bg-white/[0.06] hover:bg-sky-500/10 dark:hover:bg-sky-500/15 text-slate-700 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 border border-slate-200/80 dark:border-white/[0.08] transition-all cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1 text-xs font-mono font-medium rounded-full bg-zinc-100 dark:bg-[#181B20] hover:border-emerald-500/40 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-white/[0.08] transition-colors cursor-pointer"
             >
               Resume
             </button>
@@ -153,7 +154,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               href="https://github.com/kushwith03"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-full text-gray-600 dark:text-slate-400 hover:text-sky-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-all"
+              className="p-2 rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-[#181B20] transition-colors"
               aria-label="GitHub Profile"
             >
               <Github className="h-4 w-4" />
@@ -161,23 +162,24 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
             {/* Dark/Light Switch */}
             <motion.button
+              type="button"
               onClick={toggleTheme}
-              whileTap={{ scale: 0.9 }}
-              className="p-2 rounded-full text-gray-600 dark:text-slate-400 hover:text-sky-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-all"
+              whileTap={{ scale: 0.92 }}
+              className="p-2 rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-[#181B20] transition-colors"
               aria-label="Toggle Theme"
             >
               <AnimatePresence mode="wait">
                 <motion.div
                   key={isDark ? "sun" : "moon"}
-                  initial={{ y: -6, opacity: 0, rotate: -30 }}
-                  animate={{ y: 0, opacity: 1, rotate: 0 }}
-                  exit={{ y: 6, opacity: 0, rotate: 30 }}
-                  transition={{ duration: 0.15 }}
+                  initial={{ y: -5, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: 5, opacity: 0 }}
+                  transition={{ duration: 0.14 }}
                 >
                   {isDark ? (
                     <Sun className="h-4 w-4 text-amber-400" />
                   ) : (
-                    <Moon className="h-4 w-4 text-indigo-600" />
+                    <Moon className="h-4 w-4 text-zinc-700" />
                   )}
                 </motion.div>
               </AnimatePresence>
@@ -185,8 +187,9 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden p-2 rounded-full text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/[0.06]"
+              className="md:hidden p-2 rounded-full text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-[#181B20]"
               aria-label="Toggle Navigation"
             >
               {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -199,10 +202,10 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            className="fixed top-20 left-4 right-4 z-50 md:hidden bg-white/95 dark:bg-[#070e20]/95 backdrop-blur-2xl border border-gray-200 dark:border-white/[0.1] rounded-2xl p-4 shadow-2xl space-y-1"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            className="fixed top-20 left-4 right-4 z-50 md:hidden bg-white dark:bg-[#121417] border border-zinc-200 dark:border-white/[0.08] rounded-2xl p-3 shadow-lg space-y-1"
           >
             {navLinks.map((link) => (
               <a
@@ -210,10 +213,10 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                 href={link.href}
                 onClick={() => setIsOpen(false)}
                 className={twMerge(
-                  "block px-4 py-2.5 rounded-xl text-sm font-medium transition-all",
+                  "block px-4 py-2.5 rounded-xl text-sm font-medium transition-colors",
                   activeSection === link.href.slice(1)
-                    ? "bg-sky-500/10 text-sky-400 font-semibold"
-                    : "text-gray-700 dark:text-slate-300 hover:bg-gray-100 dark:hover:bg-white/[0.04]"
+                    ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold"
+                    : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-[#181B20]"
                 )}
               >
                 {link.name}
@@ -227,5 +230,3 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
 };
 
 export default Navbar;
-
-

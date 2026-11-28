@@ -24,36 +24,28 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1,
+        staggerChildren: 0.1,
+        delayChildren: 0.05,
       },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 16 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+      transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
     },
   };
 
   return (
     <section
       id="hero"
-      className="relative min-h-[92vh] flex items-center bg-[#f8fafc] dark:bg-[#030712] overflow-hidden bg-grid-subtle transition-colors duration-300 pt-20 pb-16"
+      className="relative min-h-[90vh] flex items-center bg-[#FAFAF8] dark:bg-[#0B0C0E] overflow-hidden bg-grid-subtle transition-colors duration-300 pt-24 pb-16 border-b border-zinc-200/80 dark:border-white/[0.06]"
     >
-      {/* Ambient Iridescent Lighting Mesh */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-15%] right-[-10%] w-[650px] h-[650px] bg-sky-400/[0.05] dark:bg-sky-500/[0.12] rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute top-[25%] left-[-15%] w-[550px] h-[550px] bg-indigo-400/[0.04] dark:bg-indigo-600/[0.1] rounded-full blur-[130px] pointer-events-none" />
-        <div className="absolute bottom-[-10%] right-[20%] w-[450px] h-[450px] bg-purple-400/[0.04] dark:bg-purple-600/[0.08] rounded-full blur-[120px] pointer-events-none" />
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="lg:grid lg:grid-cols-12 lg:gap-12 xl:gap-16 items-center">
-          
           {/* Left Column: Headline, Bio & Primary CTAs */}
           <motion.div
             className="w-full lg:col-span-7 relative z-20 text-left"
@@ -61,30 +53,31 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             initial="hidden"
             animate="visible"
           >
-            {/* Status Pill Badge */}
+            {/* Status Line */}
             <motion.div variants={itemVariants} className="inline-block">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-white/[0.05] border border-slate-200/90 dark:border-white/[0.1] text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-medium shadow-sm backdrop-blur-xl">
+              <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-md bg-white dark:bg-[#121417] border border-zinc-200 dark:border-white/[0.08] text-zinc-700 dark:text-zinc-300 text-xs font-mono">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                <span className="font-mono text-xs tracking-tight">Available for Software Roles</span>
-                <span className="text-slate-400 dark:text-slate-600">•</span>
-                <span className="text-sky-600 dark:text-sky-400 text-xs font-semibold">Bengaluru, IN</span>
+                <span>Standard Chartered • Digital Banking</span>
+                <span className="text-zinc-300 dark:text-zinc-700">/</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-medium">Bengaluru, IN</span>
               </div>
             </motion.div>
 
             {/* Main Headline */}
             <motion.h1
               variants={itemVariants}
-              className="mt-6 text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]"
+              className="mt-6 text-4xl sm:text-5xl md:text-6xl xl:text-[4.25rem] font-extrabold tracking-[-0.03em] text-zinc-900 dark:text-zinc-50 leading-[1.06]"
             >
-              <span>Hi, I&apos;m </span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 dark:from-sky-400 dark:via-indigo-400 dark:to-purple-400">
-                Khushwith
+              <span>R Khushwith </span>
+              <span className="relative inline-block">
+                Kumar
+                <span className="absolute -bottom-1 left-0 right-0 h-[3px] bg-emerald-500/80 rounded-full" />
               </span>
-              <div className="mt-2 text-2xl sm:text-3xl md:text-4xl xl:text-5xl font-bold font-mono min-h-[1.3em] flex items-center">
-                <span className="text-sky-600 dark:text-sky-400 inline-block">
+              <div className="mt-3 text-xl sm:text-2xl md:text-3xl xl:text-4xl font-semibold font-mono min-h-[1.3em] flex items-center tracking-tight">
+                <span className="text-emerald-600 dark:text-emerald-400 inline-block">
                   <TypeAnimation
                     sequence={[
                       "Java & Spring Boot",
@@ -108,50 +101,50 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             {/* Bio Description */}
             <motion.p
               variants={itemVariants}
-              className="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed font-normal"
+              className="mt-6 text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed"
             >
-              Software Engineer at <strong>Standard Chartered</strong> &amp; CSE (Data Science) graduate from <strong>RNSIT (8.57 CGPA)</strong>. Building enterprise microservices with <strong>Java, Spring Boot &amp; PostgreSQL</strong>, CI/CD pipelines, and full-stack systems.
+              Software Engineer at <strong className="text-zinc-900 dark:text-zinc-200 font-semibold">Standard Chartered</strong> &amp; CSE (Data Science) graduate from <strong className="text-zinc-900 dark:text-zinc-200 font-semibold">RNSIT (8.57 CGPA)</strong>. Building enterprise microservices with <strong className="text-zinc-900 dark:text-zinc-200 font-semibold">Java, Spring Boot &amp; PostgreSQL</strong>, CI/CD pipelines, and full-stack systems.
             </motion.p>
 
             {/* Action Buttons */}
             <motion.div
               variants={itemVariants}
-              className="mt-8 flex flex-col sm:flex-row gap-3.5 justify-start items-center"
+              className="mt-8 flex flex-col sm:flex-row gap-3 justify-start items-center"
             >
               <motion.a
                 href="#projects"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-white bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 rounded-xl shadow-lg shadow-sky-500/20 transition-all group border border-sky-400/30"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.99 }}
+                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white dark:text-zinc-950 bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white rounded-xl transition-colors group"
               >
-                <span>View Featured Projects</span>
+                <span>View Featured Systems</span>
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </motion.a>
 
               <motion.button
                 type="button"
                 onClick={onOpenResume}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-slate-800 dark:text-slate-200 bg-white/80 dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.1] border border-slate-300/80 dark:border-white/[0.12] rounded-xl transition-all shadow-sm backdrop-blur-xl group cursor-pointer"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.99 }}
+                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-zinc-800 dark:text-zinc-200 bg-white dark:bg-[#121417] hover:bg-zinc-100 dark:hover:bg-[#181B20] border border-zinc-200 dark:border-white/[0.1] rounded-xl transition-colors group cursor-pointer"
               >
-                <FileDown className="mr-2 h-4 w-4 text-sky-500 dark:text-sky-400 group-hover:scale-110 transition-transform" />
+                <FileDown className="mr-2 h-4 w-4 text-emerald-600 dark:text-emerald-400" />
                 <span>Resume / CV</span>
               </motion.button>
             </motion.div>
 
-            {/* Social Proof & Quick Repositories */}
+            {/* Social Links */}
             <motion.div
               variants={itemVariants}
-              className="mt-10 flex flex-wrap items-center justify-start gap-3 pt-6 border-t border-slate-200/80 dark:border-white/[0.08]"
+              className="mt-10 flex flex-wrap items-center justify-start gap-2.5 pt-6 border-t border-zinc-200 dark:border-white/[0.08]"
             >
               <a
                 href="https://github.com/kushwith03"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-white transition-all border border-slate-200/80 dark:border-white/[0.06] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#121417] hover:border-zinc-400 dark:hover:border-white/[0.2] text-zinc-700 dark:text-zinc-300 transition-colors border border-zinc-200 dark:border-white/[0.08] text-xs font-mono"
               >
-                <Github className="h-4 w-4 text-sky-400" />
+                <Github className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>github/kushwith03</span>
               </a>
 
@@ -159,60 +152,57 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 href="https://www.linkedin.com/in/kushwith03/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-white transition-all border border-slate-200/80 dark:border-white/[0.06] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#121417] hover:border-zinc-400 dark:hover:border-white/[0.2] text-zinc-700 dark:text-zinc-300 transition-colors border border-zinc-200 dark:border-white/[0.08] text-xs font-mono"
               >
-                <Linkedin className="h-4 w-4 text-sky-400" />
+                <Linkedin className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>linkedin/kushwith03</span>
               </a>
 
               <a
                 href="mailto:kushwith03@gmail.com"
-                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-sky-500 dark:hover:text-white transition-all border border-slate-200/80 dark:border-white/[0.06] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#121417] hover:border-zinc-400 dark:hover:border-white/[0.2] text-zinc-700 dark:text-zinc-300 transition-colors border border-zinc-200 dark:border-white/[0.08] text-xs font-mono"
               >
-                <Mail className="h-4 w-4 text-sky-400" />
+                <Mail className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>kushwith03@gmail.com</span>
               </a>
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Interactive Developer Terminal & Bento Card */}
+          {/* Right Column: System Spec Card */}
           <motion.div
-            className="mt-14 lg:mt-0 lg:col-span-5 relative flex justify-center items-center"
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
+            className="mt-12 lg:mt-0 lg:col-span-5 relative flex justify-center items-center"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.1 }}
           >
-            {/* Ambient Spotlight */}
-            <div className="absolute -inset-1.5 bg-gradient-to-r from-sky-500 to-indigo-600 rounded-3xl opacity-20 dark:opacity-30 blur-2xl group-hover:opacity-40 transition duration-1000" />
-
-            {/* Terminal Container */}
-            <div className="relative w-full max-w-md bg-white dark:bg-[#070e20]/95 backdrop-blur-2xl rounded-3xl border border-slate-200/90 dark:border-white/[0.12] shadow-xl dark:shadow-2xl overflow-hidden">
-              
-              {/* Terminal Window Header with Interactive Tab Switcher */}
-              <div className="flex items-center justify-between px-4 py-3 bg-slate-100/80 dark:bg-white/[0.03] border-b border-slate-200/80 dark:border-white/[0.06]">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-rose-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+            <div className="relative w-full max-w-md bg-white dark:bg-[#121417] rounded-2xl border border-zinc-200 dark:border-white/[0.08] shadow-sm overflow-hidden">
+              {/* Terminal Window Header */}
+              <div className="flex items-center justify-between px-4 py-3 bg-zinc-50 dark:bg-[#181B20] border-b border-zinc-200 dark:border-white/[0.06]">
+                <div className="flex items-center gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                 </div>
 
-                <div className="flex items-center gap-1 bg-slate-200/60 dark:bg-black/40 p-1 rounded-xl border border-slate-300/40 dark:border-white/[0.05] text-[11px] font-mono">
+                <div className="flex items-center gap-1 bg-zinc-200/70 dark:bg-[#0B0C0E] p-0.5 rounded-lg border border-zinc-200 dark:border-white/[0.06] text-[11px] font-mono">
                   <button
+                    type="button"
                     onClick={() => setActiveTab("profile")}
-                    className={`px-2.5 py-1 rounded-lg transition-all ${
+                    className={`px-2.5 py-1 rounded-md transition-colors ${
                       activeTab === "profile"
-                        ? "bg-white dark:bg-white/[0.15] text-sky-600 dark:text-sky-300 shadow-sm font-semibold"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                        ? "bg-white dark:bg-[#181B20] text-zinc-900 dark:text-zinc-100 font-semibold shadow-sm"
+                        : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
                     }`}
                   >
                     profile.json
                   </button>
                   <button
+                    type="button"
                     onClick={() => setActiveTab("code")}
-                    className={`px-2.5 py-1 rounded-lg transition-all ${
+                    className={`px-2.5 py-1 rounded-md transition-colors ${
                       activeTab === "code"
-                        ? "bg-white dark:bg-white/[0.15] text-sky-600 dark:text-sky-300 shadow-sm font-semibold"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                        ? "bg-white dark:bg-[#181B20] text-zinc-900 dark:text-zinc-100 font-semibold shadow-sm"
+                        : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
                     }`}
                   >
                     stack.ts
@@ -220,12 +210,10 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 </div>
               </div>
 
-              {/* Tab 1: Profile Bento View */}
               {activeTab === "profile" ? (
                 <div className="p-6 space-y-5">
-                  {/* Avatar & Title Row */}
                   <div className="flex items-center gap-4">
-                    <div className="relative w-16 h-16 rounded-2xl overflow-hidden border-2 border-sky-400/40 shadow-md">
+                    <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-zinc-200 dark:border-white/[0.1]">
                       <Image
                         src="/profile.jpg"
                         alt="R Khushwith Kumar"
@@ -235,108 +223,105 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                       />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <h3 className="text-base font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
                         Khushwith Kumar
-                        <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                        <span className="w-2 h-2 rounded-full bg-emerald-500" />
                       </h3>
-                      <p className="text-xs font-mono text-sky-600 dark:text-sky-400 mt-0.5">
+                      <p className="text-xs font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
                         Software Engineer (iBank &amp; WRB)
                       </p>
-                      <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                         Standard Chartered • RNSIT B.E. (CSE)
                       </p>
                     </div>
                   </div>
 
                   {/* 3 Metric Pills */}
-                  <div className="grid grid-cols-3 gap-2.5 text-center">
-                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06]">
-                      <p className="text-lg font-bold font-mono text-sky-500 dark:text-sky-400">
+                  <div className="grid grid-cols-3 gap-2.5 text-center tabular-nums">
+                    <div className="p-3 rounded-xl bg-zinc-50 dark:bg-[#0B0C0E] border border-zinc-200/80 dark:border-white/[0.06]">
+                      <p className="text-lg font-bold font-mono text-zinc-900 dark:text-zinc-100">
                         8.57
                       </p>
-                      <p className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-[10px] uppercase tracking-wider font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5">
                         CGPA
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06]">
-                      <p className="text-lg font-bold font-mono text-indigo-500 dark:text-indigo-400">
-                        250+
+                    <div className="p-3 rounded-xl bg-zinc-50 dark:bg-[#0B0C0E] border border-zinc-200/80 dark:border-white/[0.06]">
+                      <p className="text-lg font-bold font-mono text-emerald-600 dark:text-emerald-400">
+                        277+
                       </p>
-                      <p className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-[10px] uppercase tracking-wider font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5">
                         DSA (Java)
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.06]">
-                      <p className="text-lg font-bold font-mono text-emerald-500 dark:text-emerald-400">
+                    <div className="p-3 rounded-xl bg-zinc-50 dark:bg-[#0B0C0E] border border-zinc-200/80 dark:border-white/[0.06]">
+                      <p className="text-lg font-bold font-mono text-amber-600 dark:text-amber-400">
                         SCB
                       </p>
-                      <p className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-[10px] uppercase tracking-wider font-semibold text-zinc-500 dark:text-zinc-400 mt-0.5">
                         iBank APIs
                       </p>
                     </div>
                   </div>
 
                   {/* Core Architecture Badges */}
-                  <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap gap-1.5">
-                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-300 border border-sky-500/20">
+                  <div className="pt-4 border-t border-zinc-100 dark:border-white/[0.06] flex flex-wrap gap-1.5">
+                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-zinc-100 dark:bg-[#181B20] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/[0.06]">
                       Java &amp; Spring Boot
                     </span>
-                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
+                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-zinc-100 dark:bg-[#181B20] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/[0.06]">
                       Node.js &amp; Express
                     </span>
-                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/20">
+                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-zinc-100 dark:bg-[#181B20] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/[0.06]">
                       PostgreSQL &amp; Redis
                     </span>
-                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">
+                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-zinc-100 dark:bg-[#181B20] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-white/[0.06]">
                       Azure DevOps &amp; AWS
                     </span>
                   </div>
                 </div>
               ) : (
-                /* Code Snippet Tab */
-                <div className="p-5 font-mono text-xs text-slate-800 dark:text-slate-200 space-y-2 overflow-x-auto">
-                  <div className="text-slate-400 dark:text-slate-500">{"// System Architecture Spec"}</div>
+                <div className="p-5 font-mono text-xs text-zinc-800 dark:text-zinc-200 space-y-2 overflow-x-auto leading-relaxed">
+                  <div className="text-zinc-400 dark:text-zinc-500">{"// System Architecture Spec"}</div>
                   <div>
-                    <span className="text-purple-500 dark:text-purple-400">const</span>{" "}
-                    <span className="text-sky-500 dark:text-sky-400">engineer</span> = &#123;
+                    <span className="text-amber-600 dark:text-amber-400">const</span>{" "}
+                    <span className="text-emerald-600 dark:text-emerald-400">engineer</span> = &#123;
                   </div>
                   <div className="pl-4">
-                    <span className="text-slate-600 dark:text-slate-400">name:</span>{" "}
-                    <span className="text-emerald-500 dark:text-emerald-400">&quot;R Khushwith Kumar&quot;</span>,
+                    <span className="text-zinc-500 dark:text-zinc-400">name:</span>{" "}
+                    <span className="text-zinc-900 dark:text-zinc-100">&quot;R Khushwith Kumar&quot;</span>,
                   </div>
                   <div className="pl-4">
-                    <span className="text-slate-600 dark:text-slate-400">primaryLangs:</span> [
-                    <span className="text-amber-500 dark:text-amber-400">&quot;Java&quot;</span>,{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&quot;SQL&quot;</span>,{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&quot;JavaScript&quot;</span>,{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&quot;Python&quot;</span>],
+                    <span className="text-zinc-500 dark:text-zinc-400">primaryLangs:</span> [
+                    <span className="text-emerald-600 dark:text-emerald-400">&quot;Java&quot;</span>,{" "}
+                    <span className="text-emerald-600 dark:text-emerald-400">&quot;SQL&quot;</span>,{" "}
+                    <span className="text-emerald-600 dark:text-emerald-400">&quot;JavaScript&quot;</span>,{" "}
+                    <span className="text-emerald-600 dark:text-emerald-400">&quot;Python&quot;</span>],
                   </div>
                   <div className="pl-4">
-                    <span className="text-slate-600 dark:text-slate-400">coreBackend:</span> [
-                    <span className="text-amber-500 dark:text-amber-400">&quot;Spring Boot&quot;</span>,{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&quot;JPA&quot;</span>,{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&quot;PostgreSQL&quot;</span>,{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&quot;Redis&quot;</span>],
+                    <span className="text-zinc-500 dark:text-zinc-400">coreBackend:</span> [
+                    <span className="text-amber-600 dark:text-amber-400">&quot;Spring Boot&quot;</span>,{" "}
+                    <span className="text-amber-600 dark:text-amber-400">&quot;JPA&quot;</span>,{" "}
+                    <span className="text-amber-600 dark:text-amber-400">&quot;PostgreSQL&quot;</span>,{" "}
+                    <span className="text-amber-600 dark:text-amber-400">&quot;Redis&quot;</span>],
                   </div>
                   <div className="pl-4">
-                    <span className="text-slate-600 dark:text-slate-400">dsaProblems:</span>{" "}
-                    <span className="text-emerald-500 dark:text-emerald-400">&quot;250+ Solved (Java)&quot;</span>,
+                    <span className="text-zinc-500 dark:text-zinc-400">dsaProblems:</span>{" "}
+                    <span className="text-zinc-900 dark:text-zinc-100">&quot;277+ Solved (Java)&quot;</span>,
                   </div>
                   <div className="pl-4">
-                    <span className="text-slate-600 dark:text-slate-400">cloudAndOps:</span> [
-                    <span className="text-amber-500 dark:text-amber-400">&quot;Azure DevOps&quot;</span>,{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&quot;AWS S3&quot;</span>,{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&quot;GitHub Actions&quot;</span>],
+                    <span className="text-zinc-500 dark:text-zinc-400">cloudAndOps:</span> [
+                    <span className="text-emerald-600 dark:text-emerald-400">&quot;Azure DevOps&quot;</span>,{" "}
+                    <span className="text-emerald-600 dark:text-emerald-400">&quot;AWS S3&quot;</span>,{" "}
+                    <span className="text-emerald-600 dark:text-emerald-400">&quot;GitHub Actions&quot;</span>],
                   </div>
                   <div>&#125;;</div>
                 </div>
               )}
-
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>
@@ -344,5 +329,3 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 };
 
 export default Hero;
-
-

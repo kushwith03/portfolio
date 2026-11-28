@@ -211,7 +211,7 @@ const Chatbot: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.92 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="w-[94vw] sm:w-[420px] h-[580px] max-h-[85vh] bg-white/95 dark:bg-[#070e20]/95 backdrop-blur-2xl rounded-3xl shadow-2xl border border-slate-200/90 dark:border-white/[0.12] flex flex-col overflow-hidden mb-3.5"
+            className="w-[94vw] sm:w-[420px] h-[580px] max-h-[85vh] bg-white dark:bg-[#121417] rounded-2xl shadow-2xl border border-zinc-200 dark:border-white/[0.1] flex flex-col overflow-hidden mb-3.5"
           >
             {/* Top Header */}
             <div className="p-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 dark:from-[#050914] dark:to-[#0b142b] border-b border-white/[0.08] text-white">
@@ -350,19 +350,19 @@ const Chatbot: React.FC = () => {
                 e.preventDefault();
                 handleSendMessage();
               }}
-              className="p-3 sm:p-3.5 bg-white dark:bg-[#070e20] border-t border-slate-200/80 dark:border-white/[0.08] flex items-center gap-2"
+              className="p-3 sm:p-3.5 bg-white dark:bg-[#121417] border-t border-zinc-200 dark:border-white/[0.08] flex items-center gap-2"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={`Ask Khushwith's AI (${personaMeta[persona].label})...`}
-                className="flex-1 bg-slate-100 dark:bg-white/[0.05] border border-slate-200/80 dark:border-white/[0.08] focus:border-sky-400 focus:outline-none rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white transition-all placeholder:text-slate-400"
+                className="flex-1 bg-zinc-100 dark:bg-[#0B0C0E] border border-zinc-200 dark:border-white/[0.08] focus:border-emerald-500 focus:outline-none rounded-xl px-4 py-2.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 transition-colors placeholder:text-zinc-400"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white p-2.5 rounded-2xl transition-all disabled:opacity-40 shadow-md shadow-sky-500/20 flex-shrink-0"
+                className="bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white text-white dark:text-zinc-950 p-2.5 rounded-xl transition-colors disabled:opacity-40 flex-shrink-0"
                 aria-label="Send message"
               >
                 <Send className="h-4 w-4" />
@@ -374,10 +374,10 @@ const Chatbot: React.FC = () => {
 
       {/* Floating Launcher Trigger */}
       <motion.button
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.92 }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
-        className="relative h-14 w-14 rounded-full bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white shadow-xl shadow-sky-500/30 flex items-center justify-center z-50 group border border-white/20"
+        className="relative h-12 w-12 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-lg flex items-center justify-center z-50 group border border-zinc-200 dark:border-white/10"
         aria-label="Toggle AI Chat"
       >
         {!isOpen && (
