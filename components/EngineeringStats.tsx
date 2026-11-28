@@ -128,7 +128,7 @@ const EngineeringStats: React.FC = () => {
   return (
     <section
       id="engineering-stats"
-      className="py-24 bg-[#EDE7DA] dark:bg-[#0E1013] transition-colors duration-300 border-b border-[#DED6C6] dark:border-white/[0.06]"
+      className="py-24 bg-[#F3F1EC] dark:bg-[#0E1013] transition-colors duration-300 border-b border-[#E5E0D5] dark:border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Header */}
@@ -165,7 +165,7 @@ const EngineeringStats: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-7 bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl p-6 sm:p-8 border border-[#DED6C6] dark:border-white/[0.08] flex flex-col justify-between"
+            className="lg:col-span-7 bg-[#FDFCF9] dark:bg-[#121417] rounded-2xl p-6 sm:p-8 border border-[#E5E0D5] dark:border-white/[0.08] flex flex-col justify-between"
           >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-zinc-200 dark:border-white/[0.06]">
@@ -270,12 +270,12 @@ const EngineeringStats: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: 0.05 }}
-            className="lg:col-span-5 bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl p-6 sm:p-8 border border-[#DED6C6] dark:border-white/[0.08] flex flex-col justify-between"
+            className="lg:col-span-5 bg-[#FDFCF9] dark:bg-[#121417] rounded-2xl p-6 sm:p-8 border border-[#E5E0D5] dark:border-white/[0.08] flex flex-col justify-between"
           >
             <div>
-              <div className="flex items-center justify-between pb-5 border-b border-[#E5DEC9] dark:border-white/[0.06]">
+              <div className="flex items-center justify-between pb-5 border-b border-[#E5E0D5] dark:border-white/[0.06]">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-white dark:bg-[#181B20] text-amber-500 rounded-xl border border-[#DED6C6] dark:border-white/[0.08]">
+                  <div className="p-2.5 bg-white dark:bg-[#181B20] text-amber-500 rounded-xl border border-[#E5E0D5] dark:border-white/[0.08]">
                     <Flame className="h-5 w-5" />
                   </div>
                   <div>

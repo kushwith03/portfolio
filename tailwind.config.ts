@@ -11,12 +11,12 @@ const config: Config = {
     extend: {
       colors: {
         canvas: {
-          light: "#F5F1E8",
-          alt: "#EDE7DA",
+          light: "#F9F8F5",
+          alt: "#F3F1EC",
           dark: "#0B0C0E",
         },
         surface: {
-          light: "#FAF7F0",
+          light: "#FDFCF9",
           dark: "#121417",
           elevated: "#181B20",
         },

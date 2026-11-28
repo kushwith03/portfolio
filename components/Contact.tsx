@@ -51,7 +51,7 @@ const Contact: React.FC = () => {
   return (
     <section
       id="contact"
-      className="py-24 bg-[#F5F1E8] dark:bg-[#0B0C0E] transition-colors duration-300"
+      className="py-24 bg-[#F9F8F5] dark:bg-[#0B0C0E] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3 mb-10">
@@ -80,7 +80,7 @@ const Contact: React.FC = () => {
             </div>
 
             <div className="space-y-3">
-              <div className="flex items-center justify-between p-4 bg-[#FAF7F0] dark:bg-[#121417] rounded-xl border border-[#DED6C6] dark:border-white/[0.08]">
+              <div className="flex items-center justify-between p-4 bg-[#FDFCF9] dark:bg-[#121417] rounded-xl border border-[#E5E0D5] dark:border-white/[0.08]">
                 <div className="flex items-center gap-3.5">
                   <div className="p-2.5 bg-zinc-100 dark:bg-[#181B20] border border-zinc-200 dark:border-white/[0.06] text-emerald-600 dark:text-emerald-400 rounded-lg">
                     <Mail className="h-4 w-4" />
@@ -107,7 +107,7 @@ const Contact: React.FC = () => {
                 </button>
               </div>
 
-              <div className="flex items-center gap-3.5 p-4 bg-[#FAF7F0] dark:bg-[#121417] rounded-xl border border-[#DED6C6] dark:border-white/[0.08]">
+              <div className="flex items-center gap-3.5 p-4 bg-[#FDFCF9] dark:bg-[#121417] rounded-xl border border-[#E5E0D5] dark:border-white/[0.08]">
                 <div className="p-2.5 bg-zinc-100 dark:bg-[#181B20] border border-zinc-200 dark:border-white/[0.06] text-emerald-600 dark:text-emerald-400 rounded-lg">
                   <MapPin className="h-4 w-4" />
                 </div>
@@ -122,7 +122,7 @@ const Contact: React.FC = () => {
           </div>
 
           {/* Form Side */}
-          <div className="lg:col-span-7 bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] p-6 sm:p-8">
+          <div className="lg:col-span-7 bg-[#FDFCF9] dark:bg-[#121417] rounded-2xl border border-[#E5E0D5] dark:border-white/[0.08] p-6 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label htmlFor="contact-name" className="block text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">

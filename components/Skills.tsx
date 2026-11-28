@@ -54,7 +54,7 @@ const Skills: React.FC = () => {
   return (
     <section
       id="skills"
-      className="py-24 bg-[#EDE7DA] dark:bg-[#0E1013] transition-colors duration-300 border-b border-[#DED6C6] dark:border-white/[0.06]"
+      className="py-24 bg-[#F3F1EC] dark:bg-[#0E1013] transition-colors duration-300 border-b border-[#E5E0D5] dark:border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Experience Section: Interactive Split-Pane Ledger */}
@@ -64,7 +64,7 @@ const Skills: React.FC = () => {
               <span className="text-xs font-mono font-semibold tracking-widest uppercase text-emerald-700 dark:text-emerald-400">
                 02 / Experience
               </span>
-              <div className="h-px flex-1 bg-[#D6CEBC] dark:bg-white/[0.08]" />
+              <div className="h-px flex-1 bg-[#DDD8CC] dark:bg-white/[0.08]" />
             </div>
 
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -83,7 +83,7 @@ const Skills: React.FC = () => {
               {/* Left Company Selector with Career Flow Rail */}
               <div className="lg:col-span-4 relative pl-6 space-y-4">
                 {/* Vertical Progression Rail */}
-                <div className="absolute left-[9px] top-6 bottom-6 w-[2px] bg-gradient-to-b from-emerald-500/70 via-[#D6CEBC] to-transparent dark:via-white/[0.12]" />
+                <div className="absolute left-[9px] top-6 bottom-6 w-[2px] bg-gradient-to-b from-emerald-500/70 via-[#DDD8CC] to-transparent dark:via-white/[0.12]" />
 
                 {experience.map((exp, idx) => {
                   const isActive = idx === selectedExp;
@@ -91,7 +91,7 @@ const Skills: React.FC = () => {
                     <div key={exp.company} className="relative">
                       {/* Timeline Node */}
                       <span
-                        className={`absolute -left-[22px] top-6 w-3.5 h-3.5 rounded-full border-2 border-[#EDE7DA] dark:border-[#0E1013] transition-colors ${
+                        className={`absolute -left-[22px] top-6 w-3.5 h-3.5 rounded-full border-2 border-[#F3F1EC] dark:border-[#0E1013] transition-colors ${
                           isActive
                             ? "bg-emerald-500 ring-4 ring-emerald-500/20"
                             : "bg-stone-400 dark:bg-zinc-600"
@@ -103,8 +103,8 @@ const Skills: React.FC = () => {
                         onClick={() => setSelectedExp(idx)}
                         className={`w-full text-left p-4 rounded-xl border transition-all relative overflow-hidden group ${
                           isActive
-                            ? "bg-[#FAF7F0] dark:bg-[#121417] border-emerald-600/50 dark:border-emerald-500/40 shadow-sm"
-                            : "bg-[#F5F1E8]/70 dark:bg-[#121417]/50 border-[#DED6C6] dark:border-white/[0.06] hover:bg-[#FAF7F0] dark:hover:bg-[#121417]"
+                            ? "bg-[#FDFCF9] dark:bg-[#121417] border-emerald-600/50 dark:border-emerald-500/40 shadow-sm"
+                            : "bg-[#F9F8F5]/70 dark:bg-[#121417]/50 border-[#E5E0D5] dark:border-white/[0.06] hover:bg-[#FDFCF9] dark:hover:bg-[#121417]"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -116,7 +116,7 @@ const Skills: React.FC = () => {
                               className={`px-2 py-0.5 text-[10px] font-mono font-semibold rounded border ${
                                 idx === 0
                                   ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
-                                  : "bg-[#EFE9DC] dark:bg-[#181B20] text-stone-600 dark:text-zinc-400 border-[#DED6C6] dark:border-white/[0.08]"
+                                  : "bg-[#EFECE4] dark:bg-[#181B20] text-stone-600 dark:text-zinc-400 border-[#E5E0D5] dark:border-white/[0.08]"
                               }`}
                             >
                               {exp.badge}
@@ -156,9 +156,9 @@ const Skills: React.FC = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.2 }}
-                      className="bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] p-6 sm:p-8 shadow-sm"
+                      className="bg-[#FDFCF9] dark:bg-[#121417] rounded-2xl border border-[#E5E0D5] dark:border-white/[0.08] p-6 sm:p-8 shadow-sm"
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#E5DEC9] dark:border-white/[0.06]">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[#E5E0D5] dark:border-white/[0.06]">
                         <div>
                           <h3 className="text-xl font-bold text-stone-900 dark:text-zinc-100">
                             {activeExp.role}
@@ -202,7 +202,7 @@ const Skills: React.FC = () => {
           <span className="text-xs font-mono font-semibold tracking-widest uppercase text-emerald-700 dark:text-emerald-400">
             03 / Technical Stack
           </span>
-          <div className="h-px flex-1 bg-[#D6CEBC] dark:bg-white/[0.08]" />
+          <div className="h-px flex-1 bg-[#DDD8CC] dark:bg-white/[0.08]" />
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
@@ -232,10 +232,10 @@ const Skills: React.FC = () => {
               return (
                 <div
                   key={category}
-                  className={`${config.span || ""} bg-[#FAF7F0] dark:bg-[#121417] p-6 rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] hover:border-emerald-600/40 dark:hover:border-emerald-500/40 transition-colors`}
+                  className={`${config.span || ""} bg-[#FDFCF9] dark:bg-[#121417] p-6 rounded-2xl border border-[#E5E0D5] dark:border-white/[0.08] hover:border-emerald-600/40 dark:hover:border-emerald-500/40 transition-colors`}
                 >
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2 rounded-lg bg-[#EFE9DC] dark:bg-[#181B20] text-emerald-700 dark:text-emerald-400 border border-[#DED6C6] dark:border-white/[0.06]">
+                    <div className="p-2 rounded-lg bg-[#EFECE4] dark:bg-[#181B20] text-emerald-700 dark:text-emerald-400 border border-[#E5E0D5] dark:border-white/[0.06]">
                       <Icon className="h-4 w-4" />
                     </div>
                     <h3 className="font-bold text-base text-stone-900 dark:text-zinc-100">
@@ -247,7 +247,7 @@ const Skills: React.FC = () => {
                     {skills.map((skill) => (
                       <span
                         key={skill}
-                        className="px-2.5 py-1 bg-[#F5F1E8] dark:bg-[#181B20] text-stone-700 dark:text-zinc-300 border border-[#DED6C6] dark:border-white/[0.06] rounded-md text-xs font-mono"
+                        className="px-2.5 py-1 bg-[#F9F8F5] dark:bg-[#181B20] text-stone-700 dark:text-zinc-300 border border-[#E5E0D5] dark:border-white/[0.06] rounded-md text-xs font-mono"
                       >
                         {skill}
                       </span>
@@ -259,7 +259,7 @@ const Skills: React.FC = () => {
         </div>
 
         {/* Certifications & Milestones */}
-        <div className="mt-20 pt-12 border-t border-[#D6CEBC] dark:border-white/[0.08]">
+        <div className="mt-20 pt-12 border-t border-[#DDD8CC] dark:border-white/[0.08]">
           <div className="flex items-center gap-2.5 mb-8">
             <Award className="h-5 w-5 text-amber-600 dark:text-amber-500" />
             <h3 className="text-xl sm:text-2xl font-bold text-stone-900 dark:text-zinc-100 tracking-tight">
@@ -271,7 +271,7 @@ const Skills: React.FC = () => {
             {achievements.map((item, idx) => (
               <div
                 key={idx}
-                className="p-6 bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] relative overflow-hidden"
+                className="p-6 bg-[#FDFCF9] dark:bg-[#121417] rounded-2xl border border-[#E5E0D5] dark:border-white/[0.08] relative overflow-hidden"
               >
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-600 to-amber-500" />
                 <p className="font-bold text-base text-stone-900 dark:text-zinc-100 mt-1">

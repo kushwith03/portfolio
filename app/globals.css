@@ -4,11 +4,11 @@
 
 @layer base {
   :root {
-    --bg-primary: #f5f1e8;
-    --bg-surface: #faf7f0;
+    --bg-primary: #F9F8F5;
+    --bg-surface: #FDFCF9;
     --text-primary: #1c1917;
     --text-secondary: #57534e;
-    --card-bg: #faf7f0;
+    --card-bg: #FDFCF9;
     --card-border: rgba(28, 25, 23, 0.1);
   }
 

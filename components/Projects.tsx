@@ -20,7 +20,7 @@ const Projects: React.FC = () => {
   return (
     <section
       id="projects"
-      className="py-24 bg-[#F5F1E8] dark:bg-[#0B0C0E] transition-colors duration-300 border-b border-[#DED6C6] dark:border-white/[0.06]"
+      className="py-24 bg-[#F9F8F5] dark:bg-[#0B0C0E] transition-colors duration-300 border-b border-[#E5E0D5] dark:border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Section Header */}
@@ -28,7 +28,7 @@ const Projects: React.FC = () => {
           <span className="text-xs font-mono font-semibold tracking-widest uppercase text-emerald-700 dark:text-emerald-400">
             04 / Featured Systems
           </span>
-          <div className="h-px flex-1 bg-[#DED6C6] dark:bg-white/[0.08]" />
+          <div className="h-px flex-1 bg-[#E5E0D5] dark:bg-white/[0.08]" />
         </div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
@@ -58,10 +58,10 @@ const Projects: React.FC = () => {
                 transition={{ duration: 0.45, delay: idx * 0.06 }}
                 className={`${
                   isFlagship ? "lg:col-span-2" : ""
-                } group flex flex-col bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] hover:border-emerald-600/50 dark:hover:border-emerald-500/40 transition-all hover:-translate-y-0.5 hover:shadow-md overflow-hidden`}
+                } group flex flex-col bg-[#FDFCF9] dark:bg-[#121417] rounded-2xl border border-[#E5E0D5] dark:border-white/[0.08] hover:border-emerald-600/50 dark:hover:border-emerald-500/40 transition-all hover:-translate-y-0.5 hover:shadow-md overflow-hidden`}
               >
                 {/* Header Bar */}
-                <div className="px-6 pt-6 pb-4 border-b border-[#E5DEC9] dark:border-white/[0.06] flex items-start justify-between gap-3">
+                <div className="px-6 pt-6 pb-4 border-b border-[#E5E0D5] dark:border-white/[0.06] flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2 text-xs font-mono text-stone-500 dark:text-zinc-400 mb-2">
                       <span className="text-emerald-700 dark:text-emerald-400 font-semibold">
@@ -88,7 +88,7 @@ const Projects: React.FC = () => {
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-lg bg-[#EFE9DC] dark:bg-[#181B20] hover:bg-emerald-600 hover:text-white text-stone-700 dark:text-zinc-300 transition-colors border border-[#DED6C6] dark:border-white/[0.06] flex-shrink-0"
+                      className="p-2 rounded-lg bg-[#EFECE4] dark:bg-[#181B20] hover:bg-emerald-600 hover:text-white text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.06] flex-shrink-0"
                       aria-label={`View ${project.title} repository`}
                     >
                       <ArrowUpRight className="h-4 w-4" />
@@ -112,7 +112,7 @@ const Projects: React.FC = () => {
                         {metrics.map((m) => (
                           <div
                             key={m.label}
-                            className="p-3 rounded-xl bg-[#F5F1E8] dark:bg-[#0B0C0E] border border-[#DED6C6] dark:border-white/[0.06]"
+                            className="p-3 rounded-xl bg-[#F9F8F5] dark:bg-[#0B0C0E] border border-[#E5E0D5] dark:border-white/[0.06]"
                           >
                             <p className="text-sm sm:text-base font-bold font-mono text-stone-900 dark:text-zinc-100">
                               {m.value}
@@ -127,11 +127,11 @@ const Projects: React.FC = () => {
                   </div>
 
                   <div>
-                    <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#E5DEC9] dark:border-white/[0.06]">
+                    <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#E5E0D5] dark:border-white/[0.06]">
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#F5F1E8] dark:bg-[#181B20] text-stone-700 dark:text-zinc-300 border border-[#DED6C6] dark:border-white/[0.06]"
+                          className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#F9F8F5] dark:bg-[#181B20] text-stone-700 dark:text-zinc-300 border border-[#E5E0D5] dark:border-white/[0.06]"
                         >
                           {tag}
                         </span>

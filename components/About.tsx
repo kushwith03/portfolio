@@ -29,7 +29,7 @@ const About: React.FC = () => {
   return (
     <section
       id="about"
-      className="py-24 bg-[#F5F1E8] dark:bg-[#0B0C0E] transition-colors duration-300 border-b border-[#DED6C6] dark:border-white/[0.06]"
+      className="py-24 bg-[#F9F8F5] dark:bg-[#0B0C0E] transition-colors duration-300 border-b border-[#E5E0D5] dark:border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -89,7 +89,7 @@ const About: React.FC = () => {
             </div>
 
             {/* Right Column: Architectural Pillar Ledger */}
-            <div className="lg:col-span-6 bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] divide-y divide-[#E5DEC9] dark:divide-white/[0.06]">
+            <div className="lg:col-span-6 bg-[#FDFCF9] dark:bg-[#121417] rounded-2xl border border-[#E5E0D5] dark:border-white/[0.08] divide-y divide-[#E5E0D5] dark:divide-white/[0.06]">
               {pillars.map((pillar) => {
                 const Icon = pillar.icon;
                 return (

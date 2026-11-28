@@ -86,7 +86,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased bg-[#F5F1E8] dark:bg-[#0B0C0E] text-stone-900 dark:text-zinc-100">{children}</body>
+      <body className="font-sans antialiased bg-[#F9F8F5] dark:bg-[#0B0C0E] text-stone-900 dark:text-zinc-100">{children}</body>
     </html>
   );
 }

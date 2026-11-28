@@ -51,7 +51,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   return (
     <section
       id="hero"
-      className="relative min-h-[90vh] flex items-center bg-[#F5F1E8] dark:bg-[#0B0C0E] overflow-hidden bg-grid-subtle transition-colors duration-300 pt-24 pb-16 border-b border-[#DED6C6] dark:border-white/[0.06]"
+      className="relative min-h-[90vh] flex items-center bg-[#F9F8F5] dark:bg-[#0B0C0E] overflow-hidden bg-grid-subtle transition-colors duration-300 pt-24 pb-16 border-b border-[#E5E0D5] dark:border-white/[0.06]"
     >
       <div className="absolute inset-0 bg-grain pointer-events-none" />
 
@@ -66,7 +66,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
           >
             {/* Status Line */}
             <motion.div variants={itemVariants} className="inline-block">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#FAF7F0] dark:bg-[#121417] border border-[#DED6C6] dark:border-white/[0.08] text-stone-700 dark:text-zinc-300 text-xs font-mono shadow-sm">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#FDFCF9] dark:bg-[#121417] border border-[#E5E0D5] dark:border-white/[0.08] text-stone-700 dark:text-zinc-300 text-xs font-mono shadow-sm">
                 <Building2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>Standard Chartered • Digital Banking</span>
                 <span className="text-stone-300 dark:text-zinc-700">/</span>
@@ -134,7 +134,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 onClick={onOpenResume}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.99 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-stone-800 dark:text-zinc-200 bg-[#FAF7F0] dark:bg-[#121417] hover:bg-[#EFE9DC] dark:hover:bg-[#181B20] border border-[#DED6C6] dark:border-white/[0.1] rounded-xl transition-colors group cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-stone-800 dark:text-zinc-200 bg-[#FDFCF9] dark:bg-[#121417] hover:bg-[#EFECE4] dark:hover:bg-[#181B20] border border-[#E5E0D5] dark:border-white/[0.1] rounded-xl transition-colors group cursor-pointer"
               >
                 <FileDown className="mr-2 h-4 w-4 text-emerald-700 dark:text-emerald-400" />
                 <span>Resume / CV</span>
@@ -144,13 +144,13 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             {/* Social Links */}
             <motion.div
               variants={itemVariants}
-              className="mt-10 flex flex-wrap items-center justify-start gap-2.5 pt-6 border-t border-[#DED6C6] dark:border-white/[0.08]"
+              className="mt-10 flex flex-wrap items-center justify-start gap-2.5 pt-6 border-t border-[#E5E0D5] dark:border-white/[0.08]"
             >
               <a
                 href="https://github.com/kushwith03"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#DED6C6] dark:border-white/[0.08] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FDFCF9] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.08] text-xs font-mono"
               >
                 <Github className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>github/kushwith03</span>
@@ -160,7 +160,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 href="https://www.linkedin.com/in/kushwith03/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#DED6C6] dark:border-white/[0.08] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FDFCF9] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.08] text-xs font-mono"
               >
                 <Linkedin className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>linkedin/kushwith03</span>
@@ -170,7 +170,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 href="https://leetcode.com/u/kushwith_03/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#121417] hover:border-amber-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#DED6C6] dark:border-white/[0.08] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FDFCF9] dark:bg-[#121417] hover:border-amber-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.08] text-xs font-mono"
               >
                 <Code2 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                 <span>leetcode/kushwith_03</span>
@@ -178,7 +178,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
               <a
                 href="mailto:kushwith03@gmail.com"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FAF7F0] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#DED6C6] dark:border-white/[0.08] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FDFCF9] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.08] text-xs font-mono"
               >
                 <Mail className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>kushwith03@gmail.com</span>
@@ -193,15 +193,15 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
           >
-            <div className="relative w-full max-w-md bg-[#FAF7F0] dark:bg-[#121417] rounded-2xl border border-[#DED6C6] dark:border-white/[0.08] shadow-md shadow-stone-900/5 overflow-hidden">
+            <div className="relative w-full max-w-md bg-[#FDFCF9] dark:bg-[#121417] rounded-2xl border border-[#E5E0D5] dark:border-white/[0.08] shadow-md shadow-stone-900/5 overflow-hidden">
               {/* Console Header */}
-              <div className="flex items-center justify-between px-4 py-3 bg-[#EFE9DC] dark:bg-[#181B20] border-b border-[#DED6C6] dark:border-white/[0.06]">
+              <div className="flex items-center justify-between px-4 py-3 bg-[#EFECE4] dark:bg-[#181B20] border-b border-[#E5E0D5] dark:border-white/[0.06]">
                 <div className="flex items-center gap-2 text-[11px] font-mono text-stone-600 dark:text-zinc-400">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   <span className="tracking-wider uppercase font-semibold">SPEC // BLR</span>
                 </div>
 
-                <div className="flex items-center gap-1 bg-[#E5DEC9]/80 dark:bg-[#0B0C0E] p-0.5 rounded-lg border border-[#DED6C6] dark:border-white/[0.06] text-[11px] font-mono">
+                <div className="flex items-center gap-1 bg-[#E5E0D5]/80 dark:bg-[#0B0C0E] p-0.5 rounded-lg border border-[#E5E0D5] dark:border-white/[0.06] text-[11px] font-mono">
                   {(
                     [
                       { id: "profile", label: "overview" },
@@ -215,7 +215,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                       onClick={() => setActiveTab(tab.id)}
                       className={`px-2.5 py-1 rounded-md transition-colors ${
                         activeTab === tab.id
-                          ? "bg-[#FAF7F0] dark:bg-[#181B20] text-stone-900 dark:text-zinc-100 font-semibold shadow-sm"
+                          ? "bg-[#FDFCF9] dark:bg-[#181B20] text-stone-900 dark:text-zinc-100 font-semibold shadow-sm"
                           : "text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-zinc-200"
                       }`}
                     >
@@ -228,7 +228,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               {activeTab === "profile" ? (
                 <div className="p-6 space-y-5">
                   <div className="flex items-center gap-4">
-                    <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#DED6C6] dark:border-white/[0.1]">
+                    <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#E5E0D5] dark:border-white/[0.1]">
                       <Image
                         src="/profile.jpg"
                         alt="R Khushwith Kumar"
@@ -253,7 +253,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
                   {/* 3 Metric Pills */}
                   <div className="grid grid-cols-3 gap-2.5 text-center tabular-nums">
-                    <div className="p-3 rounded-xl bg-[#F5F1E8] dark:bg-[#0B0C0E] border border-[#DED6C6] dark:border-white/[0.06]">
+                    <div className="p-3 rounded-xl bg-[#F9F8F5] dark:bg-[#0B0C0E] border border-[#E5E0D5] dark:border-white/[0.06]">
                       <p className="text-lg font-bold font-mono text-stone-900 dark:text-zinc-100">
                         8.57
                       </p>
@@ -262,7 +262,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-[#F5F1E8] dark:bg-[#0B0C0E] border border-[#DED6C6] dark:border-white/[0.06]">
+                    <div className="p-3 rounded-xl bg-[#F9F8F5] dark:bg-[#0B0C0E] border border-[#E5E0D5] dark:border-white/[0.06]">
                       <p className="text-lg font-bold font-mono text-emerald-700 dark:text-emerald-400">
                         277+
                       </p>
@@ -271,7 +271,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                       </p>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-[#F5F1E8] dark:bg-[#0B0C0E] border border-[#DED6C6] dark:border-white/[0.06]">
+                    <div className="p-3 rounded-xl bg-[#F9F8F5] dark:bg-[#0B0C0E] border border-[#E5E0D5] dark:border-white/[0.06]">
                       <p className="text-lg font-bold font-mono text-amber-700 dark:text-amber-400">
                         SCB
                       </p>
@@ -282,17 +282,17 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   </div>
 
                   {/* Core Architecture Badges */}
-                  <div className="pt-4 border-t border-[#E5DEC9] dark:border-white/[0.06] flex flex-wrap gap-1.5">
-                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#EFE9DC] dark:bg-[#181B20] text-stone-700 dark:text-zinc-300 border border-[#DED6C6] dark:border-white/[0.06]">
+                  <div className="pt-4 border-t border-[#E5E0D5] dark:border-white/[0.06] flex flex-wrap gap-1.5">
+                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#EFECE4] dark:bg-[#181B20] text-stone-700 dark:text-zinc-300 border border-[#E5E0D5] dark:border-white/[0.06]">
                       Java &amp; Spring Boot
                     </span>
-                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#EFE9DC] dark:bg-[#181B20] text-stone-700 dark:text-zinc-300 border border-[#DED6C6] dark:border-white/[0.06]">
+                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#EFECE4] dark:bg-[#181B20] text-stone-700 dark:text-zinc-300 border border-[#E5E0D5] dark:border-white/[0.06]">
                       Node.js &amp; Express
                     </span>
-                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#EFE9DC] dark:bg-[#181B20] text-stone-700 dark:text-zinc-300 border border-[#DED6C6] dark:border-white/[0.06]">
+                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#EFECE4] dark:bg-[#181B20] text-stone-700 dark:text-zinc-300 border border-[#E5E0D5] dark:border-white/[0.06]">
                       PostgreSQL &amp; Redis
                     </span>
-                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#EFE9DC] dark:bg-[#181B20] text-stone-700 dark:text-zinc-300 border border-[#DED6C6] dark:border-white/[0.06]">
+                    <span className="px-2.5 py-1 text-[11px] font-mono rounded-md bg-[#EFECE4] dark:bg-[#181B20] text-stone-700 dark:text-zinc-300 border border-[#E5E0D5] dark:border-white/[0.06]">
                       Azure DevOps &amp; AWS
                     </span>
                   </div>
@@ -339,7 +339,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   {impactMetrics.map((m) => (
                     <div
                       key={m.label}
-                      className="p-3.5 rounded-xl bg-[#F5F1E8] dark:bg-[#0B0C0E] border border-[#DED6C6] dark:border-white/[0.06]"
+                      className="p-3.5 rounded-xl bg-[#F9F8F5] dark:bg-[#0B0C0E] border border-[#E5E0D5] dark:border-white/[0.06]"
                     >
                       <p className="text-xl font-extrabold font-mono text-emerald-700 dark:text-emerald-400">
                         {m.value}

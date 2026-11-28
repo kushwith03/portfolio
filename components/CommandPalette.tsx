@@ -232,9 +232,9 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.18 }}
-            className="relative w-full max-w-lg bg-[#FAF7F0] dark:bg-[#121417] border border-[#DED6C6] dark:border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden z-10"
+            className="relative w-full max-w-lg bg-[#FDFCF9] dark:bg-[#121417] border border-[#E5E0D5] dark:border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden z-10"
           >
-            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#DED6C6] dark:border-white/[0.08]">
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[#E5E0D5] dark:border-white/[0.08]">
               <Search className="h-4 w-4 text-stone-400 dark:text-zinc-500 flex-shrink-0" />
               <input
                 type="text"
@@ -272,7 +272,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
                       className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left text-sm transition-colors ${
                         active
                           ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300"
-                          : "text-stone-700 dark:text-zinc-300 hover:bg-[#EFE9DC] dark:hover:bg-[#181B20]"
+                          : "text-stone-700 dark:text-zinc-300 hover:bg-[#EFECE4] dark:hover:bg-[#181B20]"
                       }`}
                     >
                       <span className="flex items-center gap-3">
@@ -288,7 +288,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
               )}
             </div>
 
-            <div className="px-4 py-2.5 bg-[#EFE9DC]/60 dark:bg-[#0B0C0E] border-t border-[#DED6C6] dark:border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-stone-500 dark:text-zinc-400">
+            <div className="px-4 py-2.5 bg-[#EFECE4]/60 dark:bg-[#0B0C0E] border-t border-[#E5E0D5] dark:border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-stone-500 dark:text-zinc-400">
               <span>↑↓ navigate • ↵ select</span>
               <span>ESC close</span>
             </div>
