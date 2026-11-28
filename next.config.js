@@ -34,15 +34,26 @@ const nextConfig = {
           {
             key: 'Content-Security-Policy',
             // Allow self, inline scripts (needed for theme toggle), Google Fonts, Vercel analytics
-            value: [
-              "default-src 'self'",
-              "script-src 'self' 'unsafe-inline'",
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-              "font-src 'self' data: https://fonts.gstatic.com",
-              "img-src 'self' data: https:",
-              "connect-src 'self' https://generativelanguage.googleapis.com",
-              "frame-ancestors 'none'",
-            ].join('; '),
+            // In dev, Next.js uses eval() for HMR — only enforce strict CSP in production
+            value: process.env.NODE_ENV === 'production'
+              ? [
+                  "default-src 'self'",
+                  "script-src 'self' 'unsafe-inline'",
+                  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+                  "font-src 'self' data: https://fonts.gstatic.com",
+                  "img-src 'self' data: https:",
+                  "connect-src 'self' https://generativelanguage.googleapis.com",
+                  "frame-ancestors 'none'",
+                ].join('; ')
+              : [
+                  "default-src 'self'",
+                  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+                  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+                  "font-src 'self' data: https://fonts.gstatic.com",
+                  "img-src 'self' data: https:",
+                  "connect-src 'self' https://generativelanguage.googleapis.com ws://localhost:*",
+                  "frame-ancestors 'none'",
+                ].join('; '),
           },
         ],
       },
