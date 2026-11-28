@@ -1,6 +1,6 @@
 {
   "technical": {
-    "languages": ["Java 17", "SQL (PostgreSQL, MySQL)", "JavaScript (ES6+)", "Python", "C++"],
+    "languages": ["Java", "SQL (PostgreSQL, MySQL)", "JavaScript (ES6+)", "Python", "C++"],
     "backend": ["Spring Boot", "Spring Data JPA", "Microservices", "RESTful APIs", "Redis", "Node.js", "Express.js", "JDBC", "JUnit"],
     "db_cloud": ["PostgreSQL", "MongoDB", "Azure DevOps", "AWS (S3, CloudFront)", "Cloudflare", "GitHub Actions CI/CD", "Docker", "Linux"],
     "problem_solving": ["250+ LeetCode Solved", "Data Structures", "Algorithms", "Dynamic Programming", "Graphs & Trees"],
@@ -19,7 +19,7 @@
       "period": "Sep 2026 – Present",
       "location": "Bengaluru, India",
       "details": [
-        "Engineer backend microservices for the flagship iBanking (Digital Retail Banking) platform, building 8+ RESTful APIs using Java 17, Spring Boot, JDBC, and Spring Data JPA.",
+        "Engineer backend microservices for the flagship iBanking (Digital Retail Banking) platform, building 8+ RESTful APIs using Java, Spring Boot, JDBC, and Spring Data JPA.",
         "Modernize core iBank India repositories, resolving 20+ critical security vulnerabilities (CVEs) and architectural blockers across dependency trees for 100% enterprise compliance.",
         "Automate and standardize CI/CD deployment pipelines in Azure DevOps with automated Maven builds and dependency scans, cutting release failure rates by ~30%."
       ]

@@ -131,7 +131,7 @@ export async function GET() {
         { name: "Dynamic Programming", solved: 42, progress: 78 },
         { name: "Stacks, Queues & Heaps", solved: 46, progress: 85 },
       ],
-      primary_lang: "Java (JDK 17)",
+      primary_lang: "Java",
       ranking_percentile: "Rank #586,607",
     };
 

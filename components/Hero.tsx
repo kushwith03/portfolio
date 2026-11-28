@@ -110,7 +110,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               variants={itemVariants}
               className="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed font-normal"
             >
-              Software Engineer at <strong>Standard Chartered</strong> &amp; CSE (Data Science) graduate from <strong>RNSIT (8.57 CGPA)</strong>. Building enterprise microservices with <strong>Java 17, Spring Boot &amp; PostgreSQL</strong>, CI/CD pipelines, and full-stack systems.
+              Software Engineer at <strong>Standard Chartered</strong> &amp; CSE (Data Science) graduate from <strong>RNSIT (8.57 CGPA)</strong>. Building enterprise microservices with <strong>Java, Spring Boot &amp; PostgreSQL</strong>, CI/CD pipelines, and full-stack systems.
             </motion.p>
 
             {/* Action Buttons */}
@@ -281,7 +281,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   {/* Core Architecture Badges */}
                   <div className="mt-4 pt-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-wrap gap-1.5">
                     <span className="px-2.5 py-1 text-[11px] font-mono rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-300 border border-sky-500/20">
-                      Java 17 &amp; Spring Boot
+                      Java &amp; Spring Boot
                     </span>
                     <span className="px-2.5 py-1 text-[11px] font-mono rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
                       Node.js &amp; Express
@@ -308,7 +308,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   </div>
                   <div className="pl-4">
                     <span className="text-slate-600 dark:text-slate-400">primaryLangs:</span> [
-                    <span className="text-amber-500 dark:text-amber-400">&quot;Java 17&quot;</span>,{" "}
+                    <span className="text-amber-500 dark:text-amber-400">&quot;Java&quot;</span>,{" "}
                     <span className="text-amber-500 dark:text-amber-400">&quot;SQL&quot;</span>,{" "}
                     <span className="text-amber-500 dark:text-amber-400">&quot;JavaScript&quot;</span>,{" "}
                     <span className="text-amber-500 dark:text-amber-400">&quot;Python&quot;</span>],

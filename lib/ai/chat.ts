@@ -33,7 +33,7 @@ PROFESSIONAL EXPERIENCE:
    - Role: Software Engineer (Analyst, Development) | Digital Banking (iBank) & WRB
    - Timeline: Sep 2026 – Present
    - Key Impact:
-     * Engineer backend microservices for the flagship iBanking (Digital Retail Banking) platform, building 8+ RESTful APIs using Java 17, Spring Boot, JDBC, and Spring Data JPA.
+     * Engineer backend microservices for the flagship iBanking (Digital Retail Banking) platform, building 8+ RESTful APIs using Java, Spring Boot, JDBC, and Spring Data JPA.
      * Modernize core iBank India repositories, resolving 20+ critical security vulnerabilities (CVEs) and architectural blockers across dependency trees for 100% enterprise compliance.
      * Automate and standardize CI/CD deployment pipelines in Azure DevOps with automated Maven builds and dependency scans, cutting release failure rates by ~30%.
 
@@ -60,7 +60,7 @@ KEY PROJECTS & ARCHITECTURES:
    - MVC RESTful backend with bcrypt/JWT security, B-tree indexing, and cursor-based pagination sustaining sub-30 ms query latency.
 
 TECHNICAL SKILLS:
-- Languages: Java 17, SQL (PostgreSQL, MySQL), JavaScript (ES6+), Python, C++
+- Languages: Java, SQL (PostgreSQL, MySQL), JavaScript (ES6+), Python, C++
 - Backend: Spring Boot, Spring Data JPA, Microservices, RESTful APIs, Redis, Node.js, Express, JDBC, JUnit
 - Cloud & DevOps: Azure DevOps, AWS (S3, CloudFront), Cloudflare, GitHub Actions (CI/CD), Docker, Linux, Git
 - Frontend & Tools: React.js, Next.js, Tailwind CSS, HTML5, CSS3, Postman, Maven, VS Code, IntelliJ IDEA
@@ -75,11 +75,11 @@ function getOfflineSmartReply(message: string, persona: string): string {
   const msg = message.toLowerCase();
 
   if (msg.includes("standard chartered") || msg.includes("scb") || msg.includes("ibank") || msg.includes("current")) {
-    return `At **Standard Chartered** (Sep 2026 – Present), Khushwith works as a **Software Engineer (Analyst, Development)** in Digital Banking (iBank) & WRB:\n\n- **Microservices & APIs**: Built **8+ RESTful APIs** in **Java 17, Spring Boot, JDBC, and Spring Data JPA** for iBanking.\n- **Security Modernization**: Resolved **20+ critical CVEs** and architectural blockers across core iBank India repositories.\n- **Azure DevOps CI/CD**: Standardized automated Maven builds and dependency scans, cutting release failure rates by **~30%**.`;
+    return `At **Standard Chartered** (Sep 2026 – Present), Khushwith works as a **Software Engineer (Analyst, Development)** in Digital Banking (iBank) & WRB:\n\n- **Microservices & APIs**: Built **8+ RESTful APIs** in **Java, Spring Boot, JDBC, and Spring Data JPA** for iBanking.\n- **Security Modernization**: Resolved **20+ critical CVEs** and architectural blockers across core iBank India repositories.\n- **Azure DevOps CI/CD**: Standardized automated Maven builds and dependency scans, cutting release failure rates by **~30%**.`;
   }
 
   if (msg.includes("atspl") || msg.includes("experience") || msg.includes("intern")) {
-    return `Khushwith's engineering experience spans **Standard Chartered** (Current) and **ATSPL**:\n\n- **Standard Chartered (Sep 2026 – Present)**: Software Engineer building Java 17 / Spring Boot microservices for iBanking, resolving 20+ CVEs, and automating Azure DevOps CI/CD (~30% fewer release failures).\n- **ATSPL (Jan 2026 – May 2026)**: Full-Stack Intern who shipped 5+ production features (React, Node.js, PostgreSQL), cut deployment turnaround by 40% via GitHub Actions, and reduced asset latency by 35% with AWS S3/CloudFront/Cloudflare.`;
+    return `Khushwith's engineering experience spans **Standard Chartered** (Current) and **ATSPL**:\n\n- **Standard Chartered (Sep 2026 – Present)**: Software Engineer building Java / Spring Boot microservices for iBanking, resolving 20+ CVEs, and automating Azure DevOps CI/CD (~30% fewer release failures).\n- **ATSPL (Jan 2026 – May 2026)**: Full-Stack Intern who shipped 5+ production features (React, Node.js, PostgreSQL), cut deployment turnaround by 40% via GitHub Actions, and reduced asset latency by 35% with AWS S3/CloudFront/Cloudflare.`;
   }
 
   if (msg.includes("autonomous") || msg.includes("carla") || msg.includes("pytorch") || msg.includes("ai")) {
@@ -87,7 +87,7 @@ function getOfflineSmartReply(message: string, persona: string): string {
   }
 
   if (msg.includes("skill") || msg.includes("stack") || msg.includes("technolog") || msg.includes("spring")) {
-    return `Khushwith's core engineering stack includes:\n\n- **Languages**: Java 17, SQL (PostgreSQL, MySQL), JavaScript (ES6+), Python, C++\n- **Backend**: Spring Boot, Spring Data JPA, Microservices, RESTful APIs, Redis, Node.js, Express, JDBC, JUnit\n- **Cloud & DevOps**: Azure DevOps, AWS (S3, CloudFront), Cloudflare, GitHub Actions, Docker, Linux\n- **Frontend & Tools**: React.js, Next.js, Tailwind CSS, Maven, Postman, IntelliJ IDEA`;
+    return `Khushwith's core engineering stack includes:\n\n- **Languages**: Java, SQL (PostgreSQL, MySQL), JavaScript (ES6+), Python, C++\n- **Backend**: Spring Boot, Spring Data JPA, Microservices, RESTful APIs, Redis, Node.js, Express, JDBC, JUnit\n- **Cloud & DevOps**: Azure DevOps, AWS (S3, CloudFront), Cloudflare, GitHub Actions, Docker, Linux\n- **Frontend & Tools**: React.js, Next.js, Tailwind CSS, Maven, Postman, IntelliJ IDEA`;
   }
 
   if (msg.includes("education") || msg.includes("college") || msg.includes("rnsit") || msg.includes("cgpa") || msg.includes("gpa")) {
@@ -99,7 +99,7 @@ function getOfflineSmartReply(message: string, persona: string): string {
   }
 
   if (persona === "recruiter") {
-    return `As Khushwith's Technical Representative, here is a quick snapshot:\n\n- **Enterprise Backend**: Currently engineering **Java 17 & Spring Boot** microservices for Standard Chartered's iBanking platform.\n- **Full-Stack & Cloud**: Shipped production React/Node/PostgreSQL features at ATSPL and automated Azure DevOps & GitHub Actions CI/CD.\n- **CS Fundamentals**: **8.57 CGPA** (RNSIT) and **250+ LeetCode** problems solved.\n\nWould you like to review his resume or discuss his backend experience?`;
+    return `As Khushwith's Technical Representative, here is a quick snapshot:\n\n- **Enterprise Backend**: Currently engineering **Java & Spring Boot** microservices for Standard Chartered's iBanking platform.\n- **Full-Stack & Cloud**: Shipped production React/Node/PostgreSQL features at ATSPL and automated Azure DevOps & GitHub Actions CI/CD.\n- **CS Fundamentals**: **8.57 CGPA** (RNSIT) and **250+ LeetCode** problems solved.\n\nWould you like to review his resume or discuss his backend experience?`;
   }
 
   return `Khushwith is a Software Engineer at **Standard Chartered** (Digital Banking / iBank) with full-stack production experience from **ATSPL**, an **8.57 CGPA** from RNSIT, and **250+ LeetCode** problems solved.\n\nAsk me about his **Standard Chartered microservices work**, **ATSPL internship**, **Java/Spring Boot stack**, or **featured projects**!`;
@@ -121,7 +121,7 @@ export async function getChatReply(
   } else if (persona === "mentor") {
     personaInstruction = `You are Khushwith in Tech Lead / Architect Persona. Explain engineering trade-offs, Spring Boot microservices, PostgreSQL B-tree indexing, PyTorch autoencoder latent representations, and clean code principles.`;
   } else if (persona === "developer") {
-    personaInstruction = `You are Khushwith in Senior Developer persona. Speak fluent software engineering (Java 17, Spring Data JPA, Redis, TypeScript type-safety, PostgreSQL indexing, Azure DevOps CI/CD, Docker).`;
+    personaInstruction = `You are Khushwith in Senior Developer persona. Speak fluent software engineering (Java, Spring Data JPA, Redis, TypeScript type-safety, PostgreSQL indexing, Azure DevOps CI/CD, Docker).`;
   } else if (persona === "resume-reviewer") {
     personaInstruction = `You are an expert Technical Resume Reviewer and ATS specialist. Critique any resume snippet based on XYZ format metrics, strong action verbs, and keyword alignment.`;
   }

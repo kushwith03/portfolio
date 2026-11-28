@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "R Khushwith Kumar | Software Engineer",
     description:
-      "Software Engineer at Standard Chartered building Java 17 / Spring Boot microservices, PostgreSQL systems, and full-stack web apps.",
+      "Software Engineer at Standard Chartered building Java / Spring Boot microservices, PostgreSQL systems, and full-stack web apps.",
     url: siteUrl,
     siteName: "Khushwith.dev",
     type: "website",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "R Khushwith Kumar | Software Engineer",
     description:
-      "Software Engineer at Standard Chartered building Java 17 / Spring Boot microservices, PostgreSQL systems, and full-stack web apps.",
+      "Software Engineer at Standard Chartered building Java / Spring Boot microservices, PostgreSQL systems, and full-stack web apps.",
   },
   robots: {
     index: true,

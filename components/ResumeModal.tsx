@@ -255,7 +255,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
                       Bengaluru, India • kushwith03@gmail.com • 8.57 CGPA
                     </p>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Software Engineer at <strong>Standard Chartered</strong> (Digital Banking &amp; WRB) with a B.E. in CSE (Data Science) from RNSIT. Experienced in <strong>Java 17</strong>, <strong>Spring Boot</strong>, <strong>Spring Data JPA</strong>, <strong>PostgreSQL</strong>, <strong>Redis</strong>, and <strong>Azure DevOps CI/CD</strong>, plus full-stack production delivery at ATSPL and 250+ LeetCode DSA problems solved.
+                      Software Engineer at <strong>Standard Chartered</strong> (Digital Banking &amp; WRB) with a B.E. in CSE (Data Science) from RNSIT. Experienced in <strong>Java</strong>, <strong>Spring Boot</strong>, <strong>Spring Data JPA</strong>, <strong>PostgreSQL</strong>, <strong>Redis</strong>, and <strong>Azure DevOps CI/CD</strong>, plus full-stack production delivery at ATSPL and 250+ LeetCode DSA problems solved.
                     </p>
                   </div>
 

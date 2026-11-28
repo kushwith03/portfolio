@@ -60,7 +60,7 @@ const About: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-slate-900 dark:text-white text-base">
-                    Java 17 &amp; Spring Boot Microservices
+                    Java &amp; Spring Boot Microservices
                   </h4>
                   <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
                     Engineering digital banking REST APIs with Spring Boot, Spring Data JPA, and JDBC, backed by 250+ LeetCode DSA problems solved.
@@ -121,7 +121,7 @@ const About: React.FC = () => {
 
               <div className="space-y-4 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed font-normal">
                 <p>
-                  I am a Software Engineer at <strong>Standard Chartered</strong> (Digital Banking &amp; WRB) with a B.E. in Computer Science &amp; Engineering (Data Science) from <strong>RNSIT, Bengaluru (8.57 CGPA)</strong>. My core strengths center around <strong>Java 17</strong>, <strong>Spring Boot</strong>, <strong>PostgreSQL</strong>, and solving algorithmic problems (250+ LeetCode DSA).
+                  I am a Software Engineer at <strong>Standard Chartered</strong> (Digital Banking &amp; WRB) with a B.E. in Computer Science &amp; Engineering (Data Science) from <strong>RNSIT, Bengaluru (8.57 CGPA)</strong>. My core strengths center around <strong>Java</strong>, <strong>Spring Boot</strong>, <strong>PostgreSQL</strong>, and solving algorithmic problems (250+ LeetCode DSA).
                 </p>
                 <p>
                   At Standard Chartered, I build microservices for the flagship iBanking platform, remediate critical CVEs across core repositories, and automate CI/CD pipelines in Azure DevOps. Previously, during my full-stack internship at <strong>ATSPL</strong>, I shipped 5+ production features with React.js, Node.js, and PostgreSQL, and cut asset latency by 35% via AWS S3, CloudFront, and Cloudflare.
