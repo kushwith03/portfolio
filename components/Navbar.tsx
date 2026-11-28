@@ -4,7 +4,9 @@ import React, { useEffect, useState } from "react";
 import { Menu, X, Code2, Sun, Moon, Github, Command } from "lucide-react";
 import { motion, AnimatePresence, useScroll } from "framer-motion";
 import { twMerge } from "tailwind-merge";
-import CommandPalette from "./CommandPalette";
+import dynamic from "next/dynamic";
+
+const CommandPalette = dynamic(() => import("./CommandPalette"), { ssr: false });
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -250,13 +252,15 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
         )}
       </AnimatePresence>
 
-      <CommandPalette
-        isOpen={isPaletteOpen}
-        onClose={() => setIsPaletteOpen(false)}
-        onOpenResume={onOpenResume}
-        onToggleTheme={toggleTheme}
-        isDark={isDark}
-      />
+      {isPaletteOpen && (
+        <CommandPalette
+          isOpen={isPaletteOpen}
+          onClose={() => setIsPaletteOpen(false)}
+          onOpenResume={onOpenResume}
+          onToggleTheme={toggleTheme}
+          isDark={isDark}
+        />
+      )}
     </>
   );
 };

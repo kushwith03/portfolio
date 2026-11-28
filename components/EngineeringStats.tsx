@@ -9,6 +9,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { fetchPortfolioStats } from "../lib/statsClient";
 
 interface StatsData {
   github: {
@@ -99,15 +100,12 @@ const EngineeringStats: React.FC = () => {
   const [stats, setStats] = useState<StatsData>(defaultStats);
   const [isLoading, setIsLoading] = useState(false);
 
-  const fetchStats = async () => {
+  const fetchStats = async (forceRefresh = false) => {
     try {
       setIsLoading(true);
-      const res = await fetch("/api/stats");
-      if (res.ok) {
-        const data = await res.json();
-        if (data.github && data.leetcode) {
-          setStats(data);
-        }
+      const data = (await fetchPortfolioStats(forceRefresh)) as Partial<StatsData>;
+      if (data.github && data.leetcode) {
+        setStats(data as StatsData);
       }
     } catch {
       // Graceful fallback to defaultStats
@@ -117,7 +115,7 @@ const EngineeringStats: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchStats();
+    fetchStats(false);
   }, []);
 
   const totalSolved = Math.max(1, stats.leetcode.total_solved);
@@ -139,7 +137,7 @@ const EngineeringStats: React.FC = () => {
           <div className="h-px flex-1 bg-zinc-200 dark:bg-white/[0.08]" />
           <button
             type="button"
-            onClick={fetchStats}
+            onClick={() => fetchStats(true)}
             title="Refresh Live Metrics"
             aria-label="Refresh Live Metrics"
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-[#121417] border border-zinc-200 dark:border-white/[0.08] text-xs font-mono text-zinc-600 dark:text-zinc-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"

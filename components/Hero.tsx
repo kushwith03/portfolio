@@ -233,6 +233,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                         src="/profile.jpg"
                         alt="R Khushwith Kumar"
                         fill
+                        sizes="56px"
                         className="object-cover object-top"
                         priority
                       />

@@ -2,15 +2,16 @@
 
 import React, { useEffect, useState } from "react";
 import { Github, Linkedin, Mail, Eye, ArrowUp, Code2 } from "lucide-react";
+import { fetchPortfolioStats } from "../lib/statsClient";
 
 const Footer: React.FC = () => {
   const [visits, setVisits] = useState<number | null>(null);
 
   useEffect(() => {
-    fetch("/api/stats")
-      .then((res) => res.json())
+    fetchPortfolioStats(false)
       .then((data) => {
-        if (data.success) setVisits(data.visits);
+        const res = data as { success?: boolean; visits?: number };
+        if (res.success && typeof res.visits === "number") setVisits(res.visits);
       })
       .catch(() => {
         // Ignore footer stats failure
