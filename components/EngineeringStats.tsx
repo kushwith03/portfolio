@@ -39,13 +39,13 @@ interface StatsData {
 
 const defaultStats: StatsData = {
   github: {
-    public_repos: 22,
+    public_repos: 24,
     followers: 3,
     languages: [
-      { name: "Java", percentage: 42, color: "#f89820" },
-      { name: "JavaScript / Node", percentage: 32, color: "#f7df1e" },
-      { name: "Python", percentage: 16, color: "#3776ab" },
-      { name: "TypeScript", percentage: 10, color: "#3178c6" },
+      { name: "HTML", percentage: 30, color: "#e34c26" },
+      { name: "TypeScript", percentage: 25, color: "#3178c6" },
+      { name: "JavaScript", percentage: 20, color: "#f7df1e" },
+      { name: "Java / Python / Other", percentage: 25, color: "#f89820" },
     ],
     recent_repos: [
       {

@@ -5,13 +5,13 @@ export const revalidate = 1800; // Cache for 30 minutes
 export async function GET() {
   try {
     const githubStats = {
-      public_repos: 22,
+      public_repos: 24,
       followers: 3,
       languages: [
-        { name: "Java", percentage: 42, color: "#f89820" },
-        { name: "JavaScript / Node", percentage: 32, color: "#f7df1e" },
-        { name: "Python", percentage: 16, color: "#3776ab" },
-        { name: "TypeScript", percentage: 10, color: "#3178c6" },
+        { name: "HTML", percentage: 30, color: "#e34c26" },
+        { name: "TypeScript", percentage: 25, color: "#3178c6" },
+        { name: "JavaScript", percentage: 20, color: "#f7df1e" },
+        { name: "CSS / Other", percentage: 25, color: "#563d7c" },
       ],
       recent_repos: [
         {
@@ -41,20 +41,74 @@ export async function GET() {
       ],
     };
 
-    // Attempt live fetch from GitHub API with graceful timeout
+    const langColors: Record<string, string> = {
+      TypeScript: "#3178c6",
+      JavaScript: "#f7df1e",
+      Java: "#f89820",
+      Python: "#3776ab",
+      HTML: "#e34c26",
+      CSS: "#563d7c",
+      EJS: "#a91e50",
+    };
+
+    // Attempt live fetch from GitHub API with graceful 4s timeout
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 4000);
     try {
-      const userRes = await fetch("https://api.github.com/users/kushwith03", {
-        headers: { "User-Agent": "Khushwith-Portfolio" },
-        signal: controller.signal,
-        next: { revalidate: 1800 },
-      });
+      const ghHeaders = { "User-Agent": "Khushwith-Portfolio" };
+      const [userRes, reposRes] = await Promise.all([
+        fetch("https://api.github.com/users/kushwith03", {
+          headers: ghHeaders,
+          signal: controller.signal,
+          next: { revalidate: 1800 },
+        }),
+        fetch("https://api.github.com/users/kushwith03/repos?per_page=100&sort=updated", {
+          headers: ghHeaders,
+          signal: controller.signal,
+          next: { revalidate: 1800 },
+        }),
+      ]);
 
       if (userRes.ok) {
         const userData = await userRes.json();
-        githubStats.public_repos = userData.public_repos || githubStats.public_repos;
-        githubStats.followers = userData.followers || githubStats.followers;
+        githubStats.public_repos = userData.public_repos ?? githubStats.public_repos;
+        githubStats.followers = userData.followers ?? githubStats.followers;
+      }
+
+      if (reposRes.ok) {
+        const reposData = (await reposRes.json()) as Array<{ language: string | null }>;
+        const counts = new Map<string, number>();
+        let totalWithLang = 0;
+
+        for (const repo of reposData) {
+          if (repo.language) {
+            counts.set(repo.language, (counts.get(repo.language) || 0) + 1);
+            totalWithLang += 1;
+          }
+        }
+
+        if (totalWithLang > 0) {
+          const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+          const top3 = sorted.slice(0, 3);
+          const restCount = sorted.slice(3).reduce((sum, [, c]) => sum + c, 0);
+
+          const computed = top3.map(([name, count]) => ({
+            name,
+            percentage: Math.round((count / totalWithLang) * 100),
+            color: langColors[name] || "#38bdf8",
+          }));
+
+          if (restCount > 0) {
+            const topSum = computed.reduce((s, l) => s + l.percentage, 0);
+            computed.push({
+              name: "Java / Python / Other",
+              percentage: Math.max(1, 100 - topSum),
+              color: "#f89820",
+            });
+          }
+
+          githubStats.languages = computed;
+        }
       }
     } catch {
       // Fallback to static values if rate limited or timed out
