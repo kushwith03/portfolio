@@ -83,15 +83,15 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 dark:from-sky-400 dark:via-indigo-400 dark:to-purple-400">
                 Khushwith
               </span>
-              <div className="mt-2 text-2xl sm:text-3xl md:text-4xl xl:text-5xl font-bold font-mono min-h-[1.3em] flex items-center">
+              <div className="mt-2 text-2xl sm:text-3xl md:text-4xl xl:text-5xl font-bold font-mono min-h-[2.5em] leading-[1.2] flex items-start">
                 <span className="text-sky-600 dark:text-sky-400 inline-block">
                   <TypeAnimation
                     sequence={[
-                      "Java & Spring Boot Engineer",
+                      "Java & Spring Boot",
                       1500,
-                      "Digital Banking Microservices",
+                      "iBank Microservices",
                       1500,
-                      "Node.js & PostgreSQL Architect",
+                      "Node.js & PostgreSQL",
                       1500,
                       "250+ DSA in Java",
                       1500,
