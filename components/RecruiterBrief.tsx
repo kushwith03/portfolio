@@ -1,9 +1,10 @@
 "use client";
 
 import React from "react";
-import { FileDown, ArrowUpRight, Briefcase, GraduationCap, Code2 } from "lucide-react";
+import { FileDown, ArrowUpRight, Briefcase, GraduationCap, Code2, Copy, Github, Linkedin } from "lucide-react";
 import skillsData from "../lib/data/skills.json";
 import projectsData from "../lib/data/projects.json";
+import { useToast } from "./ToastContext";
 
 interface RecruiterBriefProps {
   onOpenResume: () => void;
@@ -14,6 +15,17 @@ const RecruiterBrief: React.FC<RecruiterBriefProps> = ({
   onOpenResume,
   onExitBrief,
 }) => {
+  const { showToast } = useToast();
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("kushwith03@gmail.com");
+      showToast("Email copied: kushwith03@gmail.com");
+    } catch {
+      showToast("kushwith03@gmail.com");
+    }
+  };
+
   return (
     <section className="py-16 bg-[#F3F1EC] dark:bg-[#0E1013] border-b border-[#E5E0D5] dark:border-white/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -27,7 +39,30 @@ const RecruiterBrief: React.FC<RecruiterBriefProps> = ({
             </h2>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={copyEmail}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FDFCF9] dark:bg-[#121417] text-stone-700 dark:text-zinc-300 border border-[#E5E0D5] dark:border-white/[0.08] hover:border-emerald-600/40 text-xs font-mono transition-colors"
+            >
+              <Copy className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> Copy Email
+            </button>
+            <a
+              href="https://www.linkedin.com/in/kushwith03/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FDFCF9] dark:bg-[#121417] text-stone-700 dark:text-zinc-300 border border-[#E5E0D5] dark:border-white/[0.08] hover:border-emerald-600/40 text-xs font-mono transition-colors"
+            >
+              <Linkedin className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> LinkedIn
+            </a>
+            <a
+              href="https://github.com/kushwith03"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FDFCF9] dark:bg-[#121417] text-stone-700 dark:text-zinc-300 border border-[#E5E0D5] dark:border-white/[0.08] hover:border-emerald-600/40 text-xs font-mono transition-colors"
+            >
+              <Github className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" /> GitHub
+            </a>
             <button
               type="button"
               onClick={onOpenResume}

@@ -144,20 +144,20 @@ export default function OGImage() {
           </div>
         </div>
 
-        {/* Bottom right decorative dots */}
+        {/* Top right decorative dots */}
         <div
           style={{
             position: "absolute",
-            bottom: 48,
+            top: 66,
             right: 72,
             display: "flex",
             gap: 8,
             alignItems: "center",
           }}
         >
-          <div style={{ width: 20, height: 20, borderRadius: "50%", background: "#059669", opacity: 0.9 }} />
-          <div style={{ width: 14, height: 14, borderRadius: "50%", background: "#059669", opacity: 0.5 }} />
-          <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#059669", opacity: 0.3 }} />
+          <div style={{ width: 16, height: 16, borderRadius: "50%", background: "#059669", opacity: 0.9 }} />
+          <div style={{ width: 11, height: 11, borderRadius: "50%", background: "#059669", opacity: 0.5 }} />
+          <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#059669", opacity: 0.3 }} />
         </div>
       </div>
     ),
