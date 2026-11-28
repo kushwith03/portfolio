@@ -72,21 +72,12 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "R Khushwith Kumar – Portfolio",
     type: "website",
-    images: [
-      {
-        url: `${siteUrl}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "R Khushwith Kumar – Software Engineer Portfolio",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "R Khushwith Kumar | Software Engineer",
     description:
       "Software Engineer at Standard Chartered – Java, Spring Boot, PostgreSQL, React, Next.js. 277+ LeetCode DSA.",
-    images: [`${siteUrl}/og-image.png`],
   },
   verification: {
     google: "06wakztMaLqvhWFIUUecsZDXCPMng0UGm4WzxtMdv4M",
