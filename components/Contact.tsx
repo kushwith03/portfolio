@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Send, CheckCircle, Mail, MapPin, Copy, Check } from "lucide-react";
 import { motion } from "framer-motion";
+import { useToast } from "./ToastContext";
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -14,6 +15,7 @@ const Contact: React.FC = () => {
     "idle" | "loading" | "success" | "error"
   >("idle");
   const [copied, setCopied] = useState(false);
+  const { showToast } = useToast();
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -45,6 +47,7 @@ const Contact: React.FC = () => {
   const copyEmail = () => {
     navigator.clipboard.writeText("kushwith03@gmail.com");
     setCopied(true);
+    showToast("Copied kushwith03@gmail.com");
     setTimeout(() => setCopied(false), 2000);
   };
 

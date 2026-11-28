@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useToast } from "./ToastContext";
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -41,6 +42,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
 }) => {
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const { showToast } = useToast();
 
   const items: CommandItem[] = useMemo(
     () => [
@@ -118,6 +120,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
         icon: Copy,
         action: () => {
           navigator.clipboard?.writeText("kushwith03@gmail.com");
+          showToast("Copied kushwith03@gmail.com");
           onClose();
         },
       },

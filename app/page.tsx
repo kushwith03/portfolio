@@ -10,12 +10,16 @@ import EngineeringStats from "../components/EngineeringStats";
 import Projects from "../components/Projects";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import SectionRail from "../components/SectionRail";
+import { ToastProvider } from "../components/ToastContext";
 
 const Chatbot = dynamic(() => import("../components/Chatbot"), { ssr: false });
 const ResumeModal = dynamic(() => import("../components/ResumeModal"), { ssr: false });
+const RecruiterBrief = dynamic(() => import("../components/RecruiterBrief"), { ssr: false });
 
 export default function Home() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [briefMode, setBriefMode] = useState(false);
 
   const openResume = useCallback(() => setIsResumeOpen(true), []);
   const closeResume = useCallback(() => setIsResumeOpen(false), []);
@@ -26,17 +30,33 @@ export default function Home() {
   }, [openResume]);
 
   return (
-    <main className="min-h-screen bg-[#F9F8F5] dark:bg-[#0B0C0E] relative">
-      <Navbar onOpenResume={openResume} />
-      <Hero onOpenResume={openResume} />
-      <About />
-      <Skills />
-      <EngineeringStats />
-      <Projects />
-      <Contact />
-      <Footer />
-      <Chatbot />
-      {isResumeOpen && <ResumeModal isOpen={isResumeOpen} onClose={closeResume} />}
-    </main>
+    <ToastProvider>
+      <main className="min-h-screen bg-[#F9F8F5] dark:bg-[#0B0C0E] relative">
+        <Navbar onOpenResume={openResume} />
+        <Hero
+          onOpenResume={openResume}
+          briefMode={briefMode}
+          onToggleBriefMode={() => setBriefMode((prev) => !prev)}
+        />
+        {briefMode ? (
+          <RecruiterBrief
+            onOpenResume={openResume}
+            onExitBrief={() => setBriefMode(false)}
+          />
+        ) : (
+          <>
+            <SectionRail />
+            <About />
+            <Skills />
+            <Projects />
+            <EngineeringStats />
+            <Contact />
+          </>
+        )}
+        <Footer />
+        <Chatbot />
+        {isResumeOpen && <ResumeModal isOpen={isResumeOpen} onClose={closeResume} />}
+      </main>
+    </ToastProvider>
   );
 }

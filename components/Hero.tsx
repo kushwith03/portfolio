@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { TypeAnimation } from "react-type-animation";
 import {
   Github,
@@ -10,12 +10,16 @@ import {
   FileDown,
   Code2,
   Building2,
+  Zap,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import SpotlightCard from "./SpotlightCard";
 
 interface HeroProps {
   onOpenResume?: () => void;
+  briefMode?: boolean;
+  onToggleBriefMode?: () => void;
 }
 
 const impactMetrics = [
@@ -25,8 +29,32 @@ const impactMetrics = [
   { label: "CARLA Inference", value: "<50ms", detail: "PyTorch behavioral cloning" },
 ];
 
-const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
+const Hero: React.FC<HeroProps> = ({
+  onOpenResume,
+  briefMode = false,
+  onToggleBriefMode,
+}) => {
   const [activeTab, setActiveTab] = useState<"profile" | "code" | "impact">("profile");
+  const [istTime, setIstTime] = useState<string>("");
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(new Date());
+        setIstTime(`${formatted} IST`);
+      } catch {
+        setIstTime("");
+      }
+    };
+    updateClock();
+    const timer = setInterval(updateClock, 30_000);
+    return () => clearInterval(timer);
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -65,13 +93,30 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             animate="visible"
           >
             {/* Status Line */}
-            <motion.div variants={itemVariants} className="inline-block">
+            <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-2.5">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#FDFCF9] dark:bg-[#121417] border border-[#E5E0D5] dark:border-white/[0.08] text-stone-700 dark:text-zinc-300 text-xs font-mono shadow-sm">
                 <Building2 className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>Standard Chartered • Digital Banking</span>
                 <span className="text-stone-300 dark:text-zinc-700">/</span>
-                <span className="text-emerald-700 dark:text-emerald-400 font-medium">Bengaluru, IN</span>
+                <span className="text-emerald-700 dark:text-emerald-400 font-medium">
+                  BLR{istTime ? ` • ${istTime}` : ", IN"}
+                </span>
               </div>
+
+              {onToggleBriefMode && (
+                <button
+                  type="button"
+                  onClick={onToggleBriefMode}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-mono transition-colors ${
+                    briefMode
+                      ? "bg-emerald-600 text-white border-emerald-600"
+                      : "bg-[#FDFCF9] dark:bg-[#121417] text-stone-600 dark:text-zinc-400 border-[#E5E0D5] dark:border-white/[0.08] hover:border-emerald-600/40"
+                  }`}
+                >
+                  <Zap className="h-3 w-3" />
+                  <span>{briefMode ? "Exit 30s Brief" : "30s Recruiter Brief"}</span>
+                </button>
+              )}
             </motion.div>
 
             {/* Main Headline */}
@@ -193,7 +238,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
           >
-            <div className="relative w-full max-w-md bg-[#FDFCF9] dark:bg-[#121417] rounded-2xl border border-[#E5E0D5] dark:border-white/[0.08] shadow-md shadow-stone-900/5 overflow-hidden">
+            <SpotlightCard className="relative w-full max-w-md bg-[#FDFCF9] dark:bg-[#121417] rounded-2xl border border-[#E5E0D5] dark:border-white/[0.08] shadow-md shadow-stone-900/5">
               {/* Console Header */}
               <div className="flex items-center justify-between px-4 py-3 bg-[#EFECE4] dark:bg-[#181B20] border-b border-[#E5E0D5] dark:border-white/[0.06]">
                 <div className="flex items-center gap-2 text-[11px] font-mono text-stone-600 dark:text-zinc-400">
@@ -355,7 +400,7 @@ const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                   ))}
                 </div>
               )}
-            </div>
+            </SpotlightCard>
           </motion.div>
         </div>
       </div>
