@@ -88,6 +88,9 @@ export const metadata: Metadata = {
       "Software Engineer at Standard Chartered – Java, Spring Boot, PostgreSQL, React, Next.js. 277+ LeetCode DSA.",
     images: [`${siteUrl}/og-image.png`],
   },
+  verification: {
+    google: "06wakztMaLqvhWFIUUecsZDXCPMng0UGm4WzxtMdv4M",
+  },
   robots: {
     index: true,
     follow: true,
