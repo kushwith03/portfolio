@@ -306,12 +306,12 @@ const EngineeringStats: React.FC = () => {
                 <span className="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
                   Total Problems Solved
                 </span>
-                <div className="flex items-baseline gap-2 mt-1">
+                <div className="flex items-baseline gap-2.5 mt-1">
                   <span className="text-4xl font-extrabold text-zinc-900 dark:text-zinc-50 font-mono">
-                    {stats.leetcode.total_solved}
+                    {stats.leetcode.total_solved}+
                   </span>
                   <span className="text-xs font-mono text-emerald-600 dark:text-emerald-400">
-                    / {stats.leetcode.breakdown.easy.total + stats.leetcode.breakdown.medium.total + stats.leetcode.breakdown.hard.total}
+                    Solved in {stats.leetcode.primary_lang}
                   </span>
                 </div>
 

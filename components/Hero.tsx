@@ -139,7 +139,7 @@ const Hero: React.FC<HeroProps> = ({
                       1500,
                       "Node.js & PostgreSQL",
                       1500,
-                      "250+ DSA in Java",
+                      "277+ DSA in Java",
                       1500,
                       "AI & CARLA Builder",
                       1500,
