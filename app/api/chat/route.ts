@@ -1,10 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getChatReply } from "@/lib/ai/chat";
+import { checkRateLimit, getClientIp, validateChatPayload } from "@/lib/security";
 
 export async function POST(req: NextRequest) {
   try {
-    const { message, history, persona } = await req.json();
-    const reply = await getChatReply(message, history, persona);
+    const ip = getClientIp(req.headers);
+    const rate = checkRateLimit(`chat:${ip}`, 20, 60_000);
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { success: false, reply: "Too many requests. Please wait a moment and try again." },
+        { status: 429 }
+      );
+    }
+
+    const body = await req.json();
+    const parsed = validateChatPayload(body);
+    if (!parsed.valid || !parsed.data) {
+      return NextResponse.json(
+        { success: false, reply: parsed.error || "Invalid request." },
+        { status: 400 }
+      );
+    }
+
+    const reply = await getChatReply(parsed.data.message, parsed.data.history, parsed.data.persona);
     return NextResponse.json({ success: true, reply });
   } catch (error) {
     console.error("AI Route Error:", error);

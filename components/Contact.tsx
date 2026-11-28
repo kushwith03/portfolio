@@ -131,10 +131,11 @@ const Contact: React.FC = () => {
           >
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="contact-name" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                   Your Name
                 </label>
                 <input
+                  id="contact-name"
                   type="text"
                   name="name"
                   required
@@ -146,10 +147,11 @@ const Contact: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="contact-email" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                   Your Email
                 </label>
                 <input
+                  id="contact-email"
                   type="email"
                   name="email"
                   required
@@ -161,10 +163,11 @@ const Contact: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                <label htmlFor="contact-message" className="block text-xs font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   rows={4}
                   required
@@ -174,6 +177,12 @@ const Contact: React.FC = () => {
                   placeholder="Hi Khushwith, I came across your portfolio and would love to connect regarding..."
                 />
               </div>
+
+              {status === "error" && (
+                <p role="alert" className="text-xs font-mono text-rose-500 dark:text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3.5 py-2.5">
+                  Failed to send message. Please check your details or email kushwith03@gmail.com directly.
+                </p>
+              )}
 
               <button
                 type="submit"

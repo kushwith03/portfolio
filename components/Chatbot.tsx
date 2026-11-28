@@ -141,24 +141,49 @@ const Chatbot: React.FC = () => {
     setMessages([{ id: Date.now(), text: welcomeMessages[persona], sender: "bot" }]);
   };
 
-  // Helper to render basic markdown bold and bullet points
+  // Helper to render basic markdown bold, links, and bullet points
+  const renderInlineTokens = (lineText: string) => {
+    const tokenRegex = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
+    const parts = lineText.split(tokenRegex);
+    return parts.map((part, pIdx) => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return (
+          <strong key={pIdx} className="font-semibold text-slate-900 dark:text-white">
+            {part.slice(2, -2)}
+          </strong>
+        );
+      }
+      const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (linkMatch) {
+        const [, label, rawUrl] = linkMatch;
+        const isSafeUrl = /^(https?:|mailto:)/i.test(rawUrl);
+        if (isSafeUrl) {
+          return (
+            <a
+              key={pIdx}
+              href={rawUrl}
+              target={rawUrl.startsWith("http") ? "_blank" : undefined}
+              rel={rawUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+              className="text-sky-600 dark:text-sky-400 underline hover:text-sky-500"
+            >
+              {label}
+            </a>
+          );
+        }
+        return label;
+      }
+      return part;
+    });
+  };
+
   const renderFormattedText = (text: string) => {
     const lines = text.split("\n");
     return lines.map((line, idx) => {
-      // Bold replacer: **bold text**
-      const parts = line.split(/(\*\*[^*]+\*\*)/g);
-      const formattedLine = parts.map((part, pIdx) => {
-        if (part.startsWith("**") && part.endsWith("**")) {
-          return (
-            <strong key={pIdx} className="font-semibold text-slate-900 dark:text-white">
-              {part.slice(2, -2)}
-            </strong>
-          );
-        }
-        return part;
-      });
+      const isBullet = line.startsWith("- ") || line.startsWith("• ");
+      const content = isBullet ? line.slice(2) : line;
+      const formattedLine = renderInlineTokens(content);
 
-      if (line.startsWith("- ") || line.startsWith("• ")) {
+      if (isBullet) {
         return (
           <div key={idx} className="flex items-start gap-2 my-1 pl-1">
             <span className="text-sky-500 dark:text-sky-400 font-bold">•</span>
@@ -211,6 +236,7 @@ const Chatbot: React.FC = () => {
                     onClick={clearChat}
                     className="p-2 rounded-xl hover:bg-white/[0.1] text-slate-400 hover:text-white transition-all text-xs"
                     title="Clear conversation"
+                    aria-label="Clear conversation"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -218,6 +244,7 @@ const Chatbot: React.FC = () => {
                     onClick={() => setIsOpen(false)}
                     className="p-2 rounded-xl hover:bg-white/[0.1] text-slate-400 hover:text-white transition-all"
                     title="Close Chat"
+                    aria-label="Close chat"
                   >
                     <X className="h-4 w-4" />
                   </button>

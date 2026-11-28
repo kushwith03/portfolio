@@ -42,9 +42,12 @@ export async function GET() {
     };
 
     // Attempt live fetch from GitHub API with graceful timeout
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 4000);
     try {
       const userRes = await fetch("https://api.github.com/users/kushwith03", {
         headers: { "User-Agent": "Khushwith-Portfolio" },
+        signal: controller.signal,
         next: { revalidate: 1800 },
       });
 
@@ -54,7 +57,9 @@ export async function GET() {
         githubStats.followers = userData.followers || githubStats.followers;
       }
     } catch {
-      // Fallback to static values if rate limited
+      // Fallback to static values if rate limited or timed out
+    } finally {
+      clearTimeout(timeoutId);
     }
 
     const leetcodeStats = {

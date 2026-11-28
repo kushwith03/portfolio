@@ -34,34 +34,39 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
   }, []);
 
   useEffect(() => {
+    let ticking = false;
     const onScroll = () => {
-      const offset = 160;
-      const scrollPos = window.scrollY + offset;
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const offset = 160;
+        const scrollPos = window.scrollY + offset;
+        let current = "";
 
-      let current = "";
+        navLinks.forEach(({ href }) => {
+          const section = document.querySelector(href) as HTMLElement | null;
+          if (!section) return;
 
-      navLinks.forEach(({ href }) => {
-        const section = document.querySelector(href) as HTMLElement | null;
-        if (!section) return;
+          const top = section.offsetTop;
+          const bottom = top + section.offsetHeight;
 
-        const top = section.offsetTop;
-        const bottom = top + section.offsetHeight;
+          if (scrollPos >= top && scrollPos < bottom) {
+            current = section.id;
+          }
+        });
 
-        if (scrollPos >= top && scrollPos < bottom) {
-          current = section.id;
+        if (current) {
+          setActiveSection((prev) => (prev !== current ? current : prev));
         }
+        ticking = false;
       });
-
-      if (current && current !== activeSection) {
-        setActiveSection(current);
-      }
     };
 
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
     return () => window.removeEventListener("scroll", onScroll);
-  }, [activeSection]);
+  }, []);
 
   const toggleTheme = () => {
     const next = !isDark;
@@ -89,8 +94,10 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           className="pointer-events-auto flex items-center justify-between gap-3 sm:gap-6 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/80 dark:bg-[#070e20]/80 backdrop-blur-2xl border border-gray-200/80 dark:border-white/[0.09] shadow-xl dark:shadow-[0_8px_30px_rgba(0,0,0,0.6)]"
         >
           {/* Brand Monogram */}
-          <div
+          <button
+            type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Scroll to top"
             className="flex items-center gap-2 cursor-pointer group pr-1"
           >
             <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-tr from-sky-500/20 to-indigo-500/20 border border-sky-400/30 group-hover:border-sky-400/60 transition-all duration-300">
@@ -99,7 +106,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             <span className="hidden sm:inline font-bold text-sm tracking-tight text-gray-900 dark:text-white group-hover:text-sky-400 transition-colors">
               Khushwith<span className="text-sky-400">.dev</span>
             </span>
-          </div>
+          </button>
 
           {/* Desktop Nav Links */}
           <nav className="hidden md:flex items-center gap-1 bg-gray-100/60 dark:bg-white/[0.04] p-1 rounded-full border border-gray-200/40 dark:border-white/[0.04]">
