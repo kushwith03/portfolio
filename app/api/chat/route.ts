@@ -13,7 +13,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json(
+        { success: false, reply: "Invalid JSON payload." },
+        { status: 400 }
+      );
+    }
     const parsed = validateChatPayload(body);
     if (!parsed.valid || !parsed.data) {
       return NextResponse.json(

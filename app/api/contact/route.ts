@@ -39,7 +39,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json();
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json(
+        { error: "Invalid JSON payload." },
+        { status: 400 }
+      );
+    }
     const parsed = validateContactPayload(body);
     if (!parsed.valid || !parsed.data) {
       return NextResponse.json(
