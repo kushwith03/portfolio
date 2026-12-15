@@ -31,7 +31,7 @@ export default function Home() {
 
   return (
     <ToastProvider>
-      <main className="min-h-screen bg-[#F9F8F5] dark:bg-[#0B0C0E] relative">
+      <main id="main-content" className="min-h-screen bg-[#F9F8F5] dark:bg-[#0B0C0E] relative">
         <Navbar onOpenResume={openResume} />
         <Hero
           onOpenResume={openResume}

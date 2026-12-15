@@ -196,7 +196,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             <button
               type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center gap-1 px-3 py-1 text-xs font-mono font-medium rounded-full bg-[#EFECE4] dark:bg-[#181B20] hover:border-emerald-600/40 text-stone-800 dark:text-zinc-200 border border-[#E5E0D5] dark:border-white/[0.08] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1 px-3 py-1 min-h-[44px] sm:min-h-0 text-xs font-mono font-medium rounded-full bg-[#EFECE4] dark:bg-[#181B20] hover:border-emerald-600/40 text-stone-800 dark:text-zinc-200 border border-[#E5E0D5] dark:border-white/[0.08] transition-colors cursor-pointer"
             >
               Resume
             </button>
@@ -205,7 +205,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               href="https://github.com/kushwith03"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-full text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-zinc-100 hover:bg-[#EFECE4] dark:hover:bg-[#181B20] transition-colors"
+              className="p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded-full text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-zinc-100 hover:bg-[#EFECE4] dark:hover:bg-[#181B20] transition-colors"
               aria-label="GitHub Profile"
             >
               <Github className="h-4 w-4" />
@@ -216,7 +216,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               type="button"
               onClick={toggleTheme}
               whileTap={{ scale: 0.92 }}
-              className="p-2 rounded-full text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-zinc-100 hover:bg-[#EFECE4] dark:hover:bg-[#181B20] transition-colors"
+              className="p-2 min-h-[44px] min-w-[44px] sm:min-h-0 sm:min-w-0 inline-flex items-center justify-center rounded-full text-stone-600 dark:text-zinc-400 hover:text-stone-900 dark:hover:text-zinc-100 hover:bg-[#EFECE4] dark:hover:bg-[#181B20] transition-colors"
               aria-label="Toggle Theme"
             >
               <AnimatePresence mode="wait">
@@ -240,7 +240,7 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden p-2 rounded-full text-stone-700 dark:text-zinc-300 hover:bg-[#EFECE4] dark:hover:bg-[#181B20]"
+              className="md:hidden p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full text-stone-700 dark:text-zinc-300 hover:bg-[#EFECE4] dark:hover:bg-[#181B20]"
               aria-label="Toggle Navigation"
             >
               {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}

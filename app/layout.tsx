@@ -168,7 +168,15 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="font-sans antialiased bg-[#F9F8F5] dark:bg-[#0B0C0E] text-stone-900 dark:text-zinc-100">{children}</body>
+      <body className="font-sans antialiased bg-[#F9F8F5] dark:bg-[#0B0C0E] text-stone-900 dark:text-zinc-100">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-stone-900 focus:text-white dark:focus:bg-zinc-100 dark:focus:text-zinc-950 focus:text-xs focus:font-mono focus:shadow-lg"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

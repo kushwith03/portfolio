@@ -11,6 +11,7 @@ import {
   Code2,
   Building2,
   Zap,
+  Terminal,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -79,7 +80,7 @@ const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="hero"
-      className="relative min-h-[90vh] flex items-center bg-[#F9F8F5] dark:bg-[#0B0C0E] overflow-hidden bg-grid-subtle transition-colors duration-300 pt-24 pb-16 border-b border-[#E5E0D5] dark:border-white/[0.06]"
+      className="relative min-h-[90vh] flex items-center bg-[#F9F8F5] dark:bg-[#0B0C0E] overflow-hidden transition-colors duration-300 pt-24 pb-16 border-b border-[#E5E0D5] dark:border-white/[0.06]"
     >
       <div className="absolute inset-0 bg-grain pointer-events-none" />
 
@@ -107,7 +108,7 @@ const Hero: React.FC<HeroProps> = ({
                 <button
                   type="button"
                   onClick={onToggleBriefMode}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-mono transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-0 rounded-md border text-xs font-mono transition-colors ${
                     briefMode
                       ? "bg-emerald-600 text-white border-emerald-600"
                       : "bg-[#FDFCF9] dark:bg-[#121417] text-stone-600 dark:text-zinc-400 border-[#E5E0D5] dark:border-white/[0.08] hover:border-emerald-600/40"
@@ -195,7 +196,7 @@ const Hero: React.FC<HeroProps> = ({
                 href="https://github.com/kushwith03"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FDFCF9] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.08] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 min-h-[44px] sm:min-h-0 rounded-lg bg-[#FDFCF9] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.08] text-xs font-mono"
               >
                 <Github className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>github/kushwith03</span>
@@ -205,7 +206,7 @@ const Hero: React.FC<HeroProps> = ({
                 href="https://www.linkedin.com/in/kushwith03/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FDFCF9] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.08] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 min-h-[44px] sm:min-h-0 rounded-lg bg-[#FDFCF9] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.08] text-xs font-mono"
               >
                 <Linkedin className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>linkedin/kushwith03</span>
@@ -215,7 +216,7 @@ const Hero: React.FC<HeroProps> = ({
                 href="https://leetcode.com/u/kushwith_03/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FDFCF9] dark:bg-[#121417] hover:border-amber-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.08] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 min-h-[44px] sm:min-h-0 rounded-lg bg-[#FDFCF9] dark:bg-[#121417] hover:border-amber-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.08] text-xs font-mono"
               >
                 <Code2 className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                 <span>leetcode/kushwith_03</span>
@@ -223,7 +224,7 @@ const Hero: React.FC<HeroProps> = ({
 
               <a
                 href="mailto:kushwith03@gmail.com"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FDFCF9] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.08] text-xs font-mono"
+                className="flex items-center gap-2 px-3 py-1.5 min-h-[44px] sm:min-h-0 rounded-lg bg-[#FDFCF9] dark:bg-[#121417] hover:border-emerald-600/50 dark:hover:border-white/[0.2] text-stone-700 dark:text-zinc-300 transition-colors border border-[#E5E0D5] dark:border-white/[0.08] text-xs font-mono"
               >
                 <Mail className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>kushwith03@gmail.com</span>
@@ -242,7 +243,7 @@ const Hero: React.FC<HeroProps> = ({
               {/* Console Header */}
               <div className="flex items-center justify-between px-4 py-3 bg-[#EFECE4] dark:bg-[#181B20] border-b border-[#E5E0D5] dark:border-white/[0.06]">
                 <div className="flex items-center gap-2 text-[11px] font-mono text-stone-600 dark:text-zinc-400">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <Terminal className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                   <span className="tracking-wider uppercase font-semibold">SPEC // BLR</span>
                 </div>
 
@@ -284,10 +285,9 @@ const Hero: React.FC<HeroProps> = ({
                       />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-stone-900 dark:text-zinc-100 flex items-center gap-2">
+                      <p className="text-base font-bold text-stone-900 dark:text-zinc-100">
                         Khushwith Kumar
-                        <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                      </h3>
+                      </p>
                       <p className="text-xs font-mono text-emerald-700 dark:text-emerald-400 mt-0.5">
                         Software Engineer (iBank &amp; WRB)
                       </p>

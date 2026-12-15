@@ -380,12 +380,6 @@ const Chatbot: React.FC = () => {
         className="relative h-12 w-12 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-lg flex items-center justify-center z-50 group border border-zinc-200 dark:border-white/10"
         aria-label="Toggle AI Chat"
       >
-        {!isOpen && (
-          <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white dark:border-slate-900"></span>
-          </span>
-        )}
         {isOpen ? (
           <X className="h-6 w-6" />
         ) : (
