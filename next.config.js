@@ -22,7 +22,7 @@ const nextConfig = {
         source: '/(.*)',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
-          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'X-XSS-Protection', value: '1; mode=block' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
@@ -37,7 +37,9 @@ const nextConfig = {
                   "font-src 'self' data: https://fonts.gstatic.com",
                   "img-src 'self' data: https:",
                   "connect-src 'self' https://generativelanguage.googleapis.com",
-                  "frame-ancestors 'none'",
+                  "frame-src 'self'",
+                  "object-src 'self'",
+                  "frame-ancestors 'self'",
                 ].join('; ')
               : [
                   "default-src 'self'",
@@ -46,7 +48,9 @@ const nextConfig = {
                   "font-src 'self' data: https://fonts.gstatic.com",
                   "img-src 'self' data: https:",
                   "connect-src 'self' https://generativelanguage.googleapis.com ws://localhost:*",
-                  "frame-ancestors 'none'",
+                  "frame-src 'self'",
+                  "object-src 'self'",
+                  "frame-ancestors 'self'",
                 ].join('; '),
           },
         ],
