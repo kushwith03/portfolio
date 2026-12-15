@@ -20,7 +20,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import skillsData from "../lib/data/skills.json";
 import projectsData from "../lib/data/projects.json";
 
-const RESUME_PDF_URL = "/R-Khushwith-Kumar-Resume.pdf";
+const RESUME_PDF_URL = "/R-Khushwith-Kumar-Resume.pdf?v=2";
 
 function buildPlainTextResume(): string {
   const experienceBlock = skillsData.experience
