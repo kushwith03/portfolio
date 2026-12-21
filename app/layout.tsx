@@ -106,42 +106,57 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable}`}
     >
       <head>
-        {/* JSON-LD Person Schema – helps search engines extract structured profile data */}
+        {/* JSON-LD Structured Data – helps search engines index profile & site entity */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Person",
-              name: "R Khushwith Kumar",
-              alternateName: "Khushwith Kumar",
-              jobTitle: "Software Engineer",
-              worksFor: {
-                "@type": "Organization",
-                name: "Standard Chartered",
-                url: "https://www.sc.com",
-              },
-              alumniOf: {
-                "@type": "CollegeOrUniversity",
-                name: "RNS Institute of Technology (RNSIT)",
-                address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
-              },
-              url: "https://rkhushwith-portfolio.vercel.app",
-              email: "kushwith03@gmail.com",
-              sameAs: [
-                "https://github.com/kushwith03",
-                "https://www.linkedin.com/in/kushwith03/",
-                "https://leetcode.com/u/kushwith_03/",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": `${siteUrl}/#website`,
+                  url: siteUrl,
+                  name: "R Khushwith Kumar – Portfolio",
+                  description:
+                    "Portfolio of R Khushwith Kumar – Software Engineer at Standard Chartered (Digital Banking & WRB).",
+                  inLanguage: "en",
+                },
+                {
+                  "@type": "Person",
+                  "@id": `${siteUrl}/#person`,
+                  name: "R Khushwith Kumar",
+                  alternateName: "Khushwith Kumar",
+                  jobTitle: "Software Engineer",
+                  image: `${siteUrl}/profile.jpg`,
+                  worksFor: {
+                    "@type": "Organization",
+                    name: "Standard Chartered",
+                    url: "https://www.sc.com",
+                  },
+                  alumniOf: {
+                    "@type": "CollegeOrUniversity",
+                    name: "RNS Institute of Technology (RNSIT)",
+                    address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
+                  },
+                  url: siteUrl,
+                  email: "kushwith03@gmail.com",
+                  sameAs: [
+                    "https://github.com/kushwith03",
+                    "https://www.linkedin.com/in/kushwith03/",
+                    "https://leetcode.com/u/kushwith_03/",
+                  ],
+                  knowsAbout: [
+                    "Java", "Spring Boot", "Microservices", "RESTful APIs",
+                    "Node.js", "PostgreSQL", "Redis", "React", "Next.js",
+                    "TypeScript", "Azure DevOps", "AWS", "GitHub Actions",
+                    "Data Structures and Algorithms", "LeetCode", "Computer Vision",
+                    "PyTorch", "CI/CD", "Docker", "SQL",
+                  ],
+                  description:
+                    "Software Engineer at Standard Chartered (Digital Banking & WRB) building enterprise Java/Spring Boot microservices, PostgreSQL/Redis backends, and CI/CD pipelines. 277+ LeetCode DSA problems solved in Java.",
+                },
               ],
-              knowsAbout: [
-                "Java", "Spring Boot", "Microservices", "RESTful APIs",
-                "Node.js", "PostgreSQL", "Redis", "React", "Next.js",
-                "TypeScript", "Azure DevOps", "AWS", "GitHub Actions",
-                "Data Structures and Algorithms", "LeetCode", "Computer Vision",
-                "PyTorch", "CI/CD", "Docker", "SQL",
-              ],
-              description:
-                "Software Engineer at Standard Chartered (Digital Banking & WRB) building enterprise Java/Spring Boot microservices, PostgreSQL/Redis backends, and CI/CD pipelines. 277+ LeetCode DSA problems solved in Java.",
             }),
           }}
         />
